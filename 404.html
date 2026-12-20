@@ -16,14 +16,12 @@
 body.dark{--bg:#071A30;--card:#102E52;--text:#fff;--muted:#A0E0EF;--line:rgba(255,255,255,.12)}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;transition:background .3s;overflow-x:hidden}
 button{font-family:inherit}
-/* FLOATING TOP - SAMA KAYAK INDEX */
 .float-menu{position:fixed;top:16px;left:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(15,42,74,.35);text-decoration:none}
 .float-theme{position:fixed;top:16px;right:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#fff;color:#0F2A4A;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.12)}
 body.dark .float-theme{background:#102E52;color:#A0E0EF}
 .float-logo{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);white-space:nowrap;color:#0F2A4A;text-decoration:none}
 body.dark .float-logo{background:rgba(16,46,82,.85);color:#fff}
 .float-logo span{color:#005A9C}
-/* CENTER */
 .main{flex:1;max-width:520px;width:100%;margin:auto;padding:100px 16px 130px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -35,7 +33,6 @@ body.dark .code{color:#60C1E5}
 .main p{font-size:14px;color:var(--muted);line-height:1.6;margin:10px 0 20px;max-width:380px;animation:fadeUp .5s .12s both}
 .main p b{color:var(--text)}
 .illust{width:120px;height:120px;border-radius:28px;background:linear-gradient(160deg,#1B365D,#0A1E38);display:grid;place-items:center;margin:6px 0 16px;box-shadow:0 18px 35px rgba(27,54,93,.28);animation:floaty 3.5s ease-in-out infinite, fadeUp .5s both}
-.illust svg{width:56px;height:56px}
 .btn-main{display:flex;align-items:center;gap:8px;background:#1B365D;color:#fff;border:0;padding:14px 22px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:0 12px 24px rgba(27,54,93,.25);animation:fadeUp .5s .16s both}
 body.dark .btn-main{background:#60C1E5;color:#0A1E38}
 .btn-main:active{transform:scale(.97)}
@@ -46,7 +43,6 @@ body.dark .btn-main{background:#60C1E5;color:#0A1E38}
 .quick a:last-child{border:0}
 .quick a span{margin-left:auto;color:var(--muted);font-weight:500}
 .quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-/* BOTTOM NAV MENGAMBANG - SAMA KAYAK INDEX */
 .bottom-wrap{position:fixed;bottom:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
 .bottom{pointer-events:auto;width:100%;max-width:480px;background:#0F2A4A;border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 35px rgba(15,42,74,.38);border:1px solid rgba(255,255,255,.12)}
 .bottom a{text-decoration:none;color:#8FB8CC;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:6px 4px;border-radius:16px}
@@ -56,49 +52,47 @@ body.dark .bottom .plus{border-color:#071A30}
 </style>
 </head>
 <body>
-<!-- TOP FLOATING -->
-<a href="/" class="float-menu" aria-label="Kembali ke beranda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-<a href="/" class="float-logo">PROMPT<span>VAULT</span></a>
+<!-- TOP FLOATING - LINK UDAH BENER -->
+<a href="./index.html" class="float-menu" aria-label="Kembali ke beranda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+<a href="./index.html" class="float-logo">PROMPT<span>VAULT</span></a>
 <button class="float-theme" onclick="toggleTheme()" aria-label="Ubah mode"><svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
 
 <div class="main">
 <span class="code-badge">ERROR 404 • PROMPT NOT FOUND</span>
-<div class="illust"><svg viewBox="0 0 24 24" fill="none" stroke="#60C1E5" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
+<div class="illust"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#60C1E5" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
 <div class="code">404</div>
 <h1>Halaman ini nyasar<br>ke laut dalam.</h1>
 <p>Link yang kamu buka salah, atau template-nya sudah dihapus / dipindah. Tenang, <b>120 template</b> kamu masih aman di beranda.</p>
-<a href="/" class="btn-main"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Kembali ke Beranda</a>
+<!-- TOMBOL UTAMA - FIXED -->
+<a href="./index.html" class="btn-main"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Kembali ke Beranda</a>
 <button class="btn-ghost" onclick="history.back()">Kembali ke Halaman Sebelumnya</button>
 
 <div class="quick">
 <h3>Mungkin yang kamu cari:</h3>
-<a href="/?cat=Coding"><span class="quick-icon" style="background:#E0EEF8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005A9C" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>Template Coding<span>1-18 →</span></a>
-<a href="/?cat=Image"><span class="quick-icon" style="background:#D8F1FA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A8A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Template Gambar<span>31-60 →</span></a>
-<a href="/?cat=Video"><span class="quick-icon" style="background:#E6F7F3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A5A" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Template Video<span>61-90 →</span></a>
-<a href="/?cat=Ide"><span class="quick-icon" style="background:#FFF3D6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A00" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Template Ide<span>91-120 →</span></a>
+<a href="./index.html?cat=Coding"><span class="quick-icon" style="background:#E0EEF8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005A9C" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>Template Coding<span>1-18 →</span></a>
+<a href="./index.html?cat=Image"><span class="quick-icon" style="background:#D8F1FA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A8A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Template Gambar<span>31-60 →</span></a>
+<a href="./index.html?cat=Video"><span class="quick-icon" style="background:#E6F7F3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A5A" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Template Video<span>61-90 →</span></a>
+<a href="./index.html?cat=Ide"><span class="quick-icon" style="background:#FFF3D6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A00" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Template Ide<span>91-120 →</span></a>
 </div>
-<p style="font-size:11px;color:var(--muted);margin-top:16px">Kode: PROMPT_NOT_FOUND • PROMPT VAULT v9</p>
+<p style="font-size:11px;color:var(--muted);margin-top:16px">Kode: PROMPT_NOT_FOUND • PROMPT VAULT v9 • <span id="badUrl" style="word-break:break-all"></span></p>
 </div>
 
-<!-- BOTTOM NAV MENGAMBANG -->
 <div class="bottom-wrap"><div class="bottom">
-<a href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</a>
-<a href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</a>
-<a href="/"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-<a href="/?cat=Image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</a>
-<a href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
+<a href="./index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</a>
+<a href="./index.html?cat=Favorit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</a>
+<a href="./index.html"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+<a href="./index.html?cat=Image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</a>
+<a href="./index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
 </div></div>
 
 <script>
 function toggleTheme(){let d=document.body.classList.toggle('dark');localStorage.setItem('pv-theme',d?'dark':'light')}
 if(localStorage.getItem('pv-theme')==='dark')document.body.classList.add('dark');
-// Biar tombol "Kembali ke Beranda" aman walau dibuka lokal (file://)
-document.querySelectorAll('a[href="/"]').forEach(a=>{
-  a.addEventListener('click',function(e){
-    // Kalau dibuka lokal, "/" bakal error, arahkan ke index.html
-    if(location.protocol==='file:'){e.preventDefault();location.href='index.html'+(this.getAttribute('href').includes('?')?this.getAttribute('href').split('?')[1]?'?'+this.getAttribute('href').split('?')[1]:'':'')}
-  });
-});
+// Tampilin URL yang salah, biar user tau dia nyasar dari mana
+document.getElementById('badUrl').textContent = 'URL: ' + location.pathname;
+// Catatan: di index.html v9, ?cat=... udah harus dibaca.
+// Kalau di index.html lu belum ada kode baca ?cat, tambahin ini di paling bawah script index.html:
+// const p = new URLSearchParams(location.search).get('cat'); if(p) setF(p, null);
 </script>
 </body>
 </html>
