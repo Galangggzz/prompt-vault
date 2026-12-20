@@ -3,259 +3,857 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>PROMPT VAULT — 120 Template Isi Form</title>
-<meta name="description" content="120 Template Master: Coding, Bisnis, Gambar, Video, Ide. Isi form, jadi prompt.">
-<meta property="og:title" content="PROMPT VAULT — 120 Template">
-<meta property="og:description" content="Isi form, jadi prompt. Bukan copy ngasal.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop">
+<title>PROMPT VAULT — Template Prompt Siap Isi untuk AI</title>
+<meta name="description" content="Template prompt siap isi untuk coding, gambar, video, dan ide. Isi form, salin prompt jadi, lalu tempel ke ChatGPT, Gemini, atau Claude.">
+<meta property="og:title" content="PROMPT VAULT — Template Prompt Siap Isi">
+<meta property="og:description" content="Isi form, jadi prompt. Gratis, tanpa login.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B365D'/%3E%3Cpath d='M19 22h26M19 32h26M19 42h15' stroke='%2360C1E5' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#EAF4F2;--card:#fff;--card2:#F3F8F7;--text:#0F2A4A;--muted:#5B7A88;--line:#E2EDEA}
-body.dark{--bg:#071A30;--card:#102E52;--card2:#0A1E38;--text:#fff;--muted:#A0E0EF;--line:rgba(255,255,255,.12)}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:110px;overflow-x:hidden}
+:root{color-scheme:light;--bg:#EAF4F2;--card:#fff;--card2:#F3F8F7;--text:#0F2A4A;--muted:#5B7A88;--line:#E2EDEA;--focus:#005A9C;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body.dark{color-scheme:dark;--bg:#071A30;--card:#102E52;--card2:#0A1E38;--text:#fff;--muted:#A0E0EF;--line:rgba(255,255,255,.12);--focus:#60C1E5}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:calc(110px + var(--sb));overflow-x:hidden}
 button{font-family:inherit}
-.float-menu{position:fixed;top:16px;left:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(15,42,74,.35)}
-.float-menu.open svg{transform:rotate(90deg)}.float-menu svg{transition:transform .35s}
-.float-theme{position:fixed;top:16px;right:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#fff;color:#0F2A4A;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.sheet-in:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(0,90,156,0)}30%{box-shadow:0 0 0 4px rgba(96,193,229,.75)}}
+
+.float-menu{position:fixed;top:calc(16px + var(--st));left:calc(16px + env(safe-area-inset-left,0px));z-index:60;width:48px;height:48px;border-radius:50%;background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(15,42,74,.35)}
+body.dark .float-menu{background:#102E52}
+.float-menu svg{transition:transform .35s}.float-menu.open svg{transform:rotate(90deg)}
+.float-theme{position:fixed;top:calc(16px + var(--st));right:calc(16px + env(safe-area-inset-right,0px));z-index:60;width:48px;height:48px;border-radius:50%;background:#fff;color:#0F2A4A;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.12)}
 body.dark .float-theme{background:#102E52;color:#A0E0EF}
-.float-logo{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);white-space:nowrap;color:#0F2A4A}
+.float-logo{position:fixed;top:calc(16px + var(--st));left:50%;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);white-space:nowrap;color:#0F2A4A}
 body.dark .float-logo{background:rgba(16,46,82,.85);color:#fff}
-.float-logo span{color:#005A9C}.spacer{height:72px}
-.drawer{position:fixed;top:16px;left:16px;bottom:16px;width:300px;max-width:calc(100vw - 32px);height:auto;background:#0F2A4A;color:#fff;z-index:100;padding:22px 20px;overflow-y:auto;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateX(-115%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
-.drawer.open{transform:translateX(0)}
+.float-logo span{color:#005A9C}body.dark .float-logo span{color:#60C1E5}
+.spacer{height:calc(72px + var(--st))}
+
+.drawer{position:fixed;top:calc(16px + var(--st));left:16px;bottom:calc(16px + var(--sb));width:300px;max-width:calc(100vw - 32px);background:#0F2A4A;color:#fff;z-index:100;padding:22px 20px;overflow-y:auto;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateX(-115%);visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+body.dark .drawer{background:#0A1E38;border:1px solid rgba(255,255,255,.1)}
+.drawer.open{transform:translateX(0);visibility:visible;transition-delay:0s}
 .drawer-head{margin:8px 0 22px;padding-right:36px}.drawer-head h3{font-size:22px;line-height:1.2}.drawer-head p{color:#A0E0EF;font-size:12px;margin-top:6px;line-height:1.5}
-.drawer a{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:14px;color:#EAF4F2;text-decoration:none;font-size:14px;font-weight:600}
-.drawer a.active{background:rgba(96,193,229,.20)}
+.d-item{display:flex;width:100%;gap:12px;align-items:center;padding:13px 12px;border-radius:14px;color:#EAF4F2;background:none;border:0;text-align:left;cursor:pointer;font-size:14px;font-weight:600}
+.d-item.active{background:rgba(96,193,229,.20)}
 .drawer .label{font-size:11px;letter-spacing:1.6px;color:#A0E0EF;margin:20px 0 8px;font-weight:800}
 .drawer-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;display:grid;place-items:center;cursor:pointer}
-.overlay{position:fixed;inset:0;background:rgba(15,42,74,.45);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}.overlay.show{opacity:1;pointer-events:auto}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.drawer :focus-visible{outline-color:#60C1E5}
+.overlay{position:fixed;inset:0;background:rgba(15,42,74,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}.overlay.show{opacity:1;pointer-events:auto}
+
 .wrap{max-width:560px;margin:auto;padding:6px 16px 20px}
 .hero{background:linear-gradient(160deg,#1B365D,#0A1E38);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden;box-shadow:0 18px 35px rgba(27,54,93,.28);animation:fadeUp .55s both}
+body.dark .hero{border:1px solid rgba(255,255,255,.08)}
 .hero small{color:#A0E0EF;font-size:12px;font-weight:600}.hero h1{font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:8px 0 6px}.hero p{font-size:13px;color:#C7E8F5;line-height:1.5}
 .btn-hero{margin-top:16px;background:#60C1E5;color:#0A1E38;border:0;padding:13px 16px;border-radius:99px;font-weight:800;font-size:14px;width:100%;cursor:pointer}
-.pill-online{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:99px;font-size:11px;margin-top:12px}.dot{width:7px;height:7px;background:#34D399;border-radius:50%}
+.pill-online{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:99px;font-size:11px;margin-top:12px}.dot{width:7px;height:7px;background:#34D399;border-radius:50%}
+.hero :focus-visible{outline-color:#60C1E5}
 .pills{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
 .pills button{white-space:nowrap;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--text)}
-.pills button.active{background:#1B365D;color:#fff}
-.search-box{margin:14px 0;display:flex;gap:8px}.search-box input{flex:1;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none;font-size:14px}.search-box button{padding:13px 16px;border-radius:14px;background:#1B365D;color:#fff;border:0;font-weight:800}
-.sec-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
-.tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:99px}.tag.t{background:#E0EEF8;color:#005A9C}.tag.i{background:#D8F1FA;color:#0A6A8A}.tag.v{background:#E6F7F3;color:#0A6A5A}.tag.o{background:#FFF3D6;color:#8A6A00}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;animation:fadeUp .4s both}.tcard h3{font-size:16px;line-height:1.35;margin:10px 0 6px}.tcard p{font-size:13px;color:var(--muted);line-height:1.55}.tcard button{width:100%;margin-top:12px;padding:11px;border-radius:12px;background:#1B365D;color:#fff;border:0;font-weight:800;cursor:pointer}body.dark .tcard button{background:#60C1E5;color:#0A1E38}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:99;display:none;align-items:flex-end;justify-content:center}.sheet.open{display:flex}
-.sheet-in{background:var(--card);width:100%;max-width:600px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px 110px;animation:fadeUp .35s both}.sheet-in h2{font-size:19px;line-height:1.3;margin:10px 0 4px}.sheet-in .desc{font-size:13px;color:var(--muted);line-height:1.5}
-.field{margin-top:14px}.field label{font-size:12px;font-weight:800;display:block;margin-bottom:6px}.field label span{color:#005A9C}body.dark .field label span{color:#60C1E5}.field input,.field textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none;font-size:14px;font-family:inherit}.field input:focus,.field textarea:focus{border-color:#005A9C;box-shadow:0 0 0 3px rgba(0,90,156,.12)}
-.preview{margin-top:18px;background:#0A1E38;color:#D9F4FF;border-radius:16px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto}.preview b{color:#60C1E5}
-.bottom-wrap{position:fixed;bottom:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}.bottom{pointer-events:auto;width:100%;max-width:480px;background:#0F2A4A;border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 35px rgba(15,42,74,.38)}.bottom a{text-decoration:none;color:#8FB8CC;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:6px 4px;border-radius:16px}.bottom a.active{color:#fff;background:rgba(255,255,255,.10)}.bottom .plus{width:52px;height:52px;background:#60C1E5;color:#0A1E38;border-radius:50%;display:grid;place-items:center;margin-top:-32px;box-shadow:0 10px 22px rgba(96,193,229,.45);border:3px solid #EAF4F2;flex-shrink:0}
-.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#1B365D;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:13px;display:none;z-index:120}
+.pills button.active{background:#1B365D;color:#fff;border-color:#1B365D}
+body.dark .pills button.active{background:#60C1E5;color:#0A1E38;border-color:#60C1E5}
+.search-box{margin:14px 0;display:flex;gap:8px;scroll-margin-top:calc(84px + var(--st))}
+.search-box input{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none;font-size:14px;font-family:inherit}
+.search-box input:focus{border-color:#005A9C;box-shadow:0 0 0 3px rgba(0,90,156,.12)}
+body.dark .search-box input:focus{border-color:#60C1E5;box-shadow:0 0 0 3px rgba(96,193,229,.2)}
+.search-box button{padding:13px 16px;border-radius:14px;background:#1B365D;color:#fff;border:0;font-weight:800;cursor:pointer}
+body.dark .search-box button{background:#60C1E5;color:#0A1E38}
+.sec-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}
+#gridTitle{scroll-margin-top:calc(84px + var(--st));word-break:break-word}
+#total3{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.tag{display:inline-block;font-size:11px;font-weight:800;line-height:1.3;padding:5px 8px;border-radius:99px}
+.tag.t{background:#E0EEF8;color:#005A9C}.tag.i{background:#D8F1FA;color:#0A6A8A}.tag.v{background:#E6F7F3;color:#0A6A5A}.tag.o{background:#FFF3D6;color:#8A6A00}.tag.m{background:#ECEBFA;color:#3F3A8C}
+body.dark .tag.t{background:rgba(96,193,229,.16);color:#A0E0EF}
+body.dark .tag.i{background:rgba(56,189,248,.16);color:#7DD3FC}
+body.dark .tag.v{background:rgba(52,211,153,.16);color:#6EE7B7}
+body.dark .tag.o{background:rgba(251,191,36,.16);color:#FCD34D}
+body.dark .tag.m{background:rgba(167,139,250,.18);color:#C4B5FD}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.tcard.anim{animation:fadeUp .4s both}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tcard h3{font-size:16px;line-height:1.35;margin:10px 0 6px}.tcard p{font-size:13px;color:var(--muted);line-height:1.55}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn-open{flex:1;padding:11px;border-radius:12px;background:#1B365D;color:#fff;border:0;font-weight:800;cursor:pointer;font-size:14px}
+body.dark .btn-open{background:#60C1E5;color:#0A1E38}
+.btn-fav{flex:0 0 52px;padding:11px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-size:15px}
+.more{display:block;width:100%;margin:6px 0 0;padding:13px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:14px;cursor:pointer}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:26px 18px;text-align:center}
+.empty b{display:block;font-size:15px;margin-bottom:6px;word-break:break-word}.empty p{font-size:13px;color:var(--muted);line-height:1.55}
+.btn-soft{margin-top:14px;padding:11px 18px;border-radius:99px;background:#1B365D;color:#fff;border:0;font-weight:800;font-size:13px;cursor:pointer}
+body.dark .btn-soft{background:#60C1E5;color:#0A1E38}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
+
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:99;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet-in{background:var(--card);width:100%;max-width:600px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;border-radius:24px 24px 0 0;animation:fadeUp .35s both}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 18px 10px}
+.sheet-head h2{font-size:19px;line-height:1.3;margin:10px 0 4px}.sheet-head .desc{font-size:13px;color:var(--muted);line-height:1.5}
+.btn-x{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 16px}
+.sheet-foot{border-top:1px solid var(--line);background:var(--card);padding:10px 18px calc(12px + var(--sb))}
+.note{margin-top:10px;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.draft-note{margin-top:8px;font-size:11px;font-weight:700;color:#0A6A5A}body.dark .draft-note{color:#6EE7B7}
+.field{margin-top:14px;border-radius:12px}.field label{font-size:12px;font-weight:800;display:block;margin-bottom:6px}.field label span{color:#005A9C;font-weight:700}body.dark .field label span{color:#60C1E5}
+.field input,.field textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none;font-size:14px;font-family:inherit}
+.field input:focus,.field textarea:focus{border-color:#005A9C;box-shadow:0 0 0 3px rgba(0,90,156,.12)}
+body.dark .field input:focus,body.dark .field textarea:focus{border-color:#60C1E5;box-shadow:0 0 0 3px rgba(96,193,229,.2)}
+.field.flash input,.field.flash textarea{animation:flash 1.6s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:#1B365D;color:#fff;border-color:#1B365D}
+body.dark .chip[aria-pressed="true"]{background:#60C1E5;color:#0A1E38;border-color:#60C1E5}
+.pv-title{margin-top:18px;font-size:13px;font-weight:800}
+.preview{margin-top:8px;background:#0A1E38;color:#D9F4FF;border-radius:16px;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow-y:auto}
+body.dark .preview{background:#050F1D;border:1px solid var(--line)}
+.preview b{color:#60C1E5}
+.progress{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;margin-bottom:8px}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:#005A9C;transition:width .2s}body.dark .bar i{background:#60C1E5}
+.confirm{margin-bottom:8px;padding:10px 12px;border-radius:12px;background:#FFF3D6;color:#6B5200;font-size:12.5px;line-height:1.5}
+body.dark .confirm{background:rgba(251,191,36,.14);color:#FCD34D}
+.confirm div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.confirm button{padding:8px 12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.row{display:flex;gap:8px}
+.btn-copy{flex:1;padding:13px;border-radius:13px;background:#1B365D;color:#fff;border:0;font-weight:800;cursor:pointer;font-size:14px}
+body.dark .btn-copy{background:#60C1E5;color:#0A1E38}
+.btn-reset{padding:13px 16px;border-radius:13px;background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer;font-weight:700}
+.ai-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted);font-weight:700}
+.ai-row a{padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-decoration:none;font-size:12px;font-weight:800}
+
+.bottom-wrap{position:fixed;bottom:calc(16px + var(--sb));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.bottom{pointer-events:auto;width:100%;max-width:480px;background:#0F2A4A;border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 35px rgba(15,42,74,.38);border:1px solid rgba(255,255,255,.12)}
+body.dark .bottom{background:#102E52}
+.bottom button{background:none;border:0;cursor:pointer;color:#8FB8CC;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:6px 4px;border-radius:16px}
+body.dark .bottom button{color:#A0E0EF}
+.bottom button.active{color:#fff;background:rgba(255,255,255,.10)}
+.bottom button:focus-visible{outline-color:#60C1E5}
+.bottom .plus{width:52px;height:52px;background:#60C1E5;color:#0A1E38;border-radius:50%;display:grid;place-items:center;margin-top:-32px;box-shadow:0 10px 22px rgba(96,193,229,.45);border:3px solid #EAF4F2;flex-shrink:0}
+body.dark .bottom .plus{border-color:#071A30}
+.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(100px + var(--sb));z-index:55;width:44px;height:44px;border-radius:50%;background:#1B365D;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px rgba(15,42,74,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+body.dark .to-top{background:#60C1E5;color:#0A1E38}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.toast{position:fixed;top:calc(72px + var(--st));left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);text-align:center;background:#1B365D;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:13px;line-height:1.4;z-index:120;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;visibility:visible;transition-delay:0s}
+.toast.err{background:#9B1C1C}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<button class="float-menu" id="floatBtn" onclick="toggleDrawer()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-<div class="float-logo">PROMPT<span>VAULT</span></div>
-<button class="float-theme" onclick="toggleTheme()"><svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
-<div class="spacer"></div>
-<div class="drawer" id="drawer">
-<button class="drawer-close" onclick="closeDrawer()">✕</button>
-<div class="drawer-head"><h3>PROMPT<br>VAULT</h3><p>120 Template Master. Isi form sesuai kemauanmu.</p></div>
-<div class="label">MENU UTAMA</div>
-<a href="#" class="active" data-nav="all" onclick="goNav('all',this);return false">Beranda</a>
-<a href="#" data-nav="Favorit" onclick="goNav('Favorit',this);return false">Favoritku</a>
-<div class="label">KATEGORI</div>
-<a href="#" data-nav="Coding" onclick="goNav('Coding',this);return false">Coding (1-18)</a>
-<a href="#" data-nav="Bisnis" onclick="goNav('Bisnis',this);return false">Bisnis & Konten</a>
-<a href="#" data-nav="Image" onclick="goNav('Image',this);return false">Gambar (31-60)</a>
-<a href="#" data-nav="Video" onclick="goNav('Video',this);return false">Video (61-90)</a>
-<a href="#" data-nav="Ide" onclick="goNav('Ide',this);return false">Ide (91-120)</a>
-<a href="#" data-nav="Belajar" onclick="goNav('Belajar',this);return false">Belajar & Analisis</a>
-<a href="#" data-nav="Produktivitas" onclick="goNav('Produktivitas',this);return false">Produktivitas</a>
-</div>
-<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
-<div class="wrap">
-<div class="hero"><small>120 TEMPLATE — TANEM LANGSUNG, NO FETCH</small><h1>Isi form.<br>Jadi prompt.</h1><p>30 Template Coding/Bisnis/Belajar + 30 Gambar + 30 Video + 30 Ide. Semua bisa diisi [ ... ]-nya.</p><button class="btn-hero" onclick="document.getElementById('search').focus()">Cari Template</button><div class="pill-online"><span class="dot"></span> <span id="totalTop">120</span> template • <span id="favTop">0</span> favorit • Gratis</div></div>
-<div class="pills" id="pills">
-<button class="active" data-pill="all" onclick="setF('all',this)">Semua</button>
-<button data-pill="Coding" onclick="setF('Coding',this)">Coding</button>
-<button data-pill="Bisnis" onclick="setF('Bisnis',this)">Bisnis</button>
-<button data-pill="Image" onclick="setF('Image',this)">Gambar</button>
-<button data-pill="Video" onclick="setF('Video',this)">Video</button>
-<button data-pill="Ide" onclick="setF('Ide',this)">Ide</button>
-<button data-pill="Belajar" onclick="setF('Belajar',this)">Belajar</button>
-<button data-pill="Produktivitas" onclick="setF('Produktivitas',this)">Produktivitas</button>
-<button data-pill="Favorit" onclick="setF('Favorit',this)">Favorit</button>
-</div>
-<div class="search-box"><input id="search" placeholder="Cari: produk, drone, hook, bisnis kecil, nama brand..."><button onclick="render()">Cari</button></div>
-<div class="sec-title"><h3 id="gridTitle">Semua Template</h3><span id="total3">120 template</span></div>
-<div id="grid"></div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin:20px 0">PROMPT VAULT v9 — 120 Template Tanem Langsung • Deep Sea • 404 terpisah</p>
-</div>
-<div class="sheet" id="sheet"><div class="sheet-in">
-<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><span class="tag t" id="sheetTag">CODING</span><h2 id="sheetTitle">Template</h2><div class="desc" id="sheetDesc"></div></div><button onclick="closeSheet()" style="width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer">✕</button></div>
-<div id="fields"></div>
-<div style="margin-top:18px;font-size:13px;font-weight:800">Preview Prompt Final — Live</div>
-<div class="preview" id="preview"></div>
-<div style="display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:var(--card);padding-top:10px"><button onclick="copyFinal()" style="flex:1;padding:13px;border-radius:13px;background:#1B365D;color:#fff;border:0;font-weight:800;cursor:pointer">Copy Prompt Jadi</button><button onclick="resetForm()" style="padding:13px 16px;border-radius:13px;background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer">Reset</button></div>
-</div></div>
-<div class="bottom-wrap"><div class="bottom">
-<a href="#" class="active" onclick="goNav('all',null);return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</a>
-<a href="#" onclick="goNav('Favorit',null);return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</a>
-<a href="#" onclick="document.getElementById('search').focus();window.scrollTo({top:420,behavior:'smooth'});return false"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-<a href="#" onclick="goNav('Image',null);return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</a>
-<a href="#" onclick="toggleDrawer();return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
-</div></div>
-<div class="toast" id="toast">Tercopy! Paste ke AI kamu.</div>
 <script>
-// ===== 120 TEMPLATE TANEM LANGSUNG =====
-// Format: [id, title, cat, ai, desc, body]
-// 1-30 = template awal kamu (Coding/Bisnis/Belajar/Produktivitas) - body lengkap
-let RAW=[
-[1,"1. Template Master — Build Project / Coding","Coding","Claude / GPT / Gemini","Buat proyek dari nol sampai siap produksi.","# PERAN\nBertindaklah sebagai [PERAN_AHLI, mis. Senior Full-Stack Engineer] yang fokus pada hasil siap produksi.\n\n# TUJUAN\nSaya ingin membuat [JENIS_PROYEK] bernama [NAMA_PROYEK].\n- Fungsi utama: [FUNGSI_UTAMA_1_2_KALIMAT]\n- Target pengguna: [TARGET_PENGGUNA]\n- Bahasa antarmuka: [BAHASA_UI]\n- Kondisi awal: [MULAI_DARI_NOL / LANJUT_KODE_LAMA]\n\n# TECH STACK\n- Bahasa & framework: [BAHASA_DAN_FRAMEWORK]\n- Library: [DAFTAR_LIBRARY]\n- Lingkungan: [OS_DAN_TOOLS]\n- Target deploy: [TARGET_DEPLOY]\n\n# FITUR WAJIB\n1. [FITUR_1]\n2. [FITUR_2]\n3. [FITUR_3]\n\n# ATURAN\nWajib: [ATURAN_WAJIB]\nDilarang: [LARANGAN]\n\n# OUTPUT\nTulis kode 100% lengkap tanpa // ..., cantumkan path file, mode: [BERTAHAP_1_TAHAP_PER_RESPONS / LANGSUNG_SELESAI]."],
-[2,"2. Template Debugging & Fix Error","Coding","Semua AI Coding","Kasih error + kode, dapat fix lengkap.","# PERAN\nBertindaklah sebagai Senior Debugger untuk [BAHASA_ATAU_FRAMEWORK].\n\n# MASALAH\n- Lingkungan: [OS_VERSI_DAN_TOOLS]\n- Seharusnya: [PERILAKU_NORMAL]\n- Yang terjadi: [GEJALA_ERROR]\n- Sudah dicoba: [LANGKAH_YANG_SUDAH_DICOBA]\n\n# ERROR\n[TEMPEL_ERROR_LENGKAP_DI_SINI]\n\n# KODE\n[TEMPEL_KODE_DI_SINI]\n\n# OUTPUT\n1. Akar masalah max 3 kalimat.\n2. Kode perbaikan 100% lengkap.\n3. Cara verifikasi.\n4. Jangan ubah file lain."],
-[3,"3. Template Refactoring & Optimasi Kode","Coding","Semua AI Coding","Rapikan tanpa ubah perilaku.","# PERAN\nPrincipal Engineer ahli clean code [BAHASA_ATAU_FRAMEWORK].\n\n# TUJUAN\nFokus: [FOKUS_1] / [FOKUS_2] / [FOKUS_3]\n\n# KODE ASLI\n[TEMPEL_KODE_DI_SINI]\n\n# BATASAN\nPerilaku tetap 100% sama. Tambah dependency tanpa izin: [YA / TIDAK]\n\n# OUTPUT\n1. Max 5 perubahan + alasan.\n2. Kode lengkap siap pakai.\n3. Edge case yang tertangani."],
-[4,"4. Audit & Code Review Menyeluruh","Coding","Senior Reviewer","Audit keamanan, performa, arsitektur.","# PERAN\nSenior Code Reviewer & Security Auditor untuk [BAHASA_ATAU_FRAMEWORK].\n\n# KONTEKS\nJenis aplikasi: [JENIS_APLIKASI]\nFokus audit: [KEAMANAN / PERFORMA / ARSITEKTUR / BUG / SEMUA]\n\n# KODE\n[TEMPEL_KODE_ATAU_STRUKTUR_FILE]\n\n# OUTPUT\nKelompokkan: KRITIS / PENTING / SARAN. Tiap temuan: lokasi, masalah & dampak, contoh perbaikan kode."],
-[5,"5. Tambah Fitur ke Kode Lama (Aman)","Coding","Senior Dev","Tambah fitur tanpa rusak fungsi lama.","# PERAN\nSenior Developer untuk [BAHASA_ATAU_FRAMEWORK].\n\n# FITUR BARU\nNama: [NAMA_FITUR]\nCara kerja: [JELASKAN_ALUR_PENGGUNA]\nData: [STORAGE / STATE / API / DATABASE]\nBatasan: [BATASAN_DESAIN / PERFORMA / IZIN]\n\n# KODE LAMA\n[TEMPEL_KODE_YANG_RELEVAN]\n\n# OUTPUT\n1. Pertahankan 100% fitur lama.\n2. Kode lengkap file yang diubah.\n3. Daftar perubahan + cara uji."],
-[6,"6. Arsitektur Sistem & Struktur Folder","Coding","Solution Architect","Peta arsitektur + folder modular + MVP.","# PERAN\nSolution Architect di [DOMAIN, mis. web app / mobile / SaaS].\n\n# KEBUTUHAN\nProduk: [DESKRIPSI_SINGKAT]\nSkala: [JUMLAH_PENGGUNA / DATA]\nStack: [STACK_ATAU_BEBAS_REKOMENDASI]\nBudget: [GRATIS / LOW_BUDGET / ENTERPRISE]\n\n# OUTPUT\n1. Peta arsitektur & alur data.\n2. Struktur folder modular + fungsi tiap folder.\n3. State, error handling, keamanan.\n4. Risiko + mitigasi.\n5. Urutan MVP sampai rilis."],
-[7,"7. Unit Test & Integration Test","Coding","QA Engineer","Happy path, invalid, edge case, mock.","# PERAN\nQA Automation Engineer ahli [FRAMEWORK_TESTING, mis. Jest / Vitest / Pytest / JUnit].\n\n# TARGET\nBahasa: [BAHASA_DAN_FRAMEWORK]\nJenis: [UNIT / INTEGRATION / KEDUANYA]\n\n# KODE\n[TEMPEL_KODE_DI_SINI]\n\n# OUTPUT\n1. Skenario: happy path, invalid, edge case, mock.\n2. File tes 100% lengkap siap jalan.\n3. Perintah run + coverage."],
-[8,"8. Dokumentasi Teknis & README","Coding","Technical Writer","README profesional siap tempel.","# PERAN\nTechnical Writer senior.\n\n# DATA\nNama: [NAMA_PROYEK]\nDeskripsi: [DESKRIPSI]\nStack: [TECH_STACK]\nFitur: [DAFTAR_FITUR]\nInstall: [PERINTAH_DASAR]\nPembaca: [PEMULA / KONTRIBUTOR / TIM_INTERNAL]\n\n# OUTPUT\nBuatkan README.md: Judul + tagline, fitur, prasyarat, instalasi, env, struktur folder, penggunaan, kontribusi/lisensi. Jangan ngarang fitur."],
-[9,"9. Desain UI/UX & Design System","Coding","Lead UI/UX","Palet HEX, tipografi, komponen.","# PERAN\nLead UI/UX Designer & Design System Architect.\n\n# PROFIL\nProduk: [WEB / APP_MOBILE / DASHBOARD]\nBrand: [NAMA_DAN_VIBE]\nTarget: [TARGET_PENGGUNA]\nTema: [DARK / LIGHT / TOGGLE_KEDUANYA]\nWarna: [WARNA_UTAMA] / dilarang: [WARNA_LARANGAN]\n\n# OUTPUT\n1. Palet HEX lengkap + kontras.\n2. Tipografi.\n3. Spacing, radius, shadow, motion.\n4. Spesifikasi komponen inti.\n5. Kesalahan visual yang dihindari."],
-[10,"10. Frontend Komponen / Landing Page","Coding","Frontend Engineer","Mobile-first, aksesibel, kode lengkap.","# PERAN\nCreative Frontend Engineer.\n\n# SPESIFIKASI\nHalaman: [NAMA_HALAMAN_ATAU_KOMPONEN]\nStack: [HTML_CSS_JS / REACT_TAILWIND / LAINNYA]\nGaya: [MINIMALIS / BENTO_GRID / GLASSMORPHISM / EDITORIAL]\nPalet: [HEX_WARNA] | Larangan: [LARANGAN]\nSection: [DAFTAR_SECTION]\nBahasa: [BAHASA_TEKS]\n\n# OUTPUT\nMobile-first, responsif, aksesibel, transisi halus, kode 100% lengkap, meta SEO + title."],
-[11,"11. Aplikasi Mobile (Android / Cross-Platform)","Coding","Mobile Engineer","Anti-crash: permission, lifecycle, null safety.","# PERAN\nSenior Mobile Engineer untuk [KOTLIN_COMPOSE / FLUTTER / REACT_NATIVE].\n\n# SPESIFIKASI\nApp: [NAMA_DAN_FUNGSI]\nArsitektur: [SINGLE_FILE / MVVM / CLEAN_ARCH]\nOS: [VERSI_OS]\nStorage: [SHARED_PREFS / ROOM / SQLITE / API]\nIzin: [NOTIFIKASI / KAMERA / LOKASI / TIDAK_ADA]\nUI: [DARK / LIGHT / MATERIAL_3 / KUSTOM]\n\n# FITUR\n1. [FITUR_1]\n2. [FITUR_2]\n3. [FITUR_3]\n\n# OUTPUT\nKode 100% siap kompilasi + dependency / Manifest / Gradle."],
-[12,"12. Konversi Screenshot / Desain ke Kode","Coding","Frontend Engineer","Screenshot jadi kode pixel-accurate.","# PERAN\nFrontend Engineer spesialis pixel-accurate.\n\n# KONTEKS\nStack: [HTML_CSS_JS / REACT_TAILWIND / JETPACK_COMPOSE / FLUTTER]\nInteraksi: [CONTOH: hover, modal, toggle tab, dropdown]\nTeks: [GUNAKAN_PERSIS_DI_GAMBAR / GANTI_DENGAN_DUMMY_INDONESIA]\n\n# TAMBAHAN\n[CATATAN_WARNA / FONT / PERILAKU_MOBILE]\n\n# OUTPUT\n1. Analisis layout, warna, jarak, tipografi.\n2. Kode lengkap 100%, rapi di mobile.\n3. Bagian yang diasumsikan."],
-[13,"13. Optimasi Performa, SEO & Aksesibilitas","Coding","SEO Specialist","Audit bottleneck + perbaikan siap tempel.","# PERAN\nWeb Performance & Technical SEO Specialist.\n\n# DATA\nSitus: [JENIS_DAN_KODE_HTML_ATAU_FRAMEWORK]\nMasalah: [LAMBAT / KURANG_MUNCUL_DI_GOOGLE / KONTRAS_BURUK / SKOR_LIGHTHOUSE_RENDAH]\nTarget: [MOBILE_UTAMA / DESKTOP_DAN_MOBILE]\n\n# OUTPUT\n1. Audit bottleneck.\n2. Perbaikan kode siap tempel (meta, lazy load, JSON-LD).\n3. Urut dampak terbesar."],
-[14,"14. Backend & REST API Endpoint","Coding","Backend Engineer","Route + controller + validasi + curl.","# PERAN\nSenior Backend Engineer untuk [NODE_EXPRESS / PYTHON_FASTAPI / GO / PHP_LARAVEL].\n\n# SPESIFIKASI\nTujuan: [MISAL: CRUD produk / auth JWT / upload file]\nInput: [FIELD_DAN_TIPE]\nOutput: [FORMAT_JSON]\nAuth: [PUBLIC / JWT / API_KEY / ROLE]\nDB: [POSTGRES / MYSQL / MONGODB / PRISMA / DLL]\n\n# OUTPUT\nValidasi + status code + error handling + kode lengkap + contoh curl sukses/gagal."],
-[15,"15. Skema Database & Optimasi Query SQL","Coding","DB Architect","Skema + indeks + anti SQL injection.","# PERAN\nSenior Database Architect untuk [POSTGRESQL / MYSQL / SQLITE / MONGODB].\n\n# KEBUTUHAN\nApp: [DESKRIPSI]\nEntitas: [CONTOH: users, orders, items]\nMasalah: [QUERY_LAMBAT / DUPLIKASI / RELASI_RUMIT]\nQuery lama: [TEMPEL_QUERY]\n\n# OUTPUT\n1. Skema lengkap + PK/FK + constraint + indeks.\n2. Query utama / optimasi anti SQL injection.\n3. Alasan indeks + bottleneck."],
-[16,"16. CI/CD, GitHub Actions & Deployment","Coding","DevOps","YAML lengkap + setup secrets.","# PERAN\nDevOps Engineer CI/CD.\n\n# KONTEKS\nRepo: [GITHUB / GITLAB]\nStack: [CONTOH: APK Android / build Vite GitHub Pages / Docker]\nLokal: [OS_DAN_VERSI]\nTarget: [BUILD_OTOMATIS / FIX_WORKFLOW_GAGAL / DEPLOY]\n\n# FILE / LOG\n[TEMPEL_YAML_ATAU_LOG_ERROR]\n\n# OUTPUT\n1. YAML 100% lengkap + path folder.\n2. Setup secrets/permissions.\n3. Versi actions & runtime stabil."],
-[17,"17. Perintah Terminal, CLI & Shell Script","Coding","Linux Specialist","Skrip aman + dry run.","# PERAN\nLinux / Shell Scripting Specialist.\n\n# TUJUAN\nTugas: [CONTOH: batch rename, potong video ffmpeg, backup folder, git sync]\nTerminal: [LINUX / TERMUX_ANDROID / MACOS / POWERSHELL_WINDOWS]\nPath: [PATH_FOLDER]\nBatasan: [TANPA_ROOT / HEMAT_PENYIMPANAN / JANGAN_HAPUS_FILE_ASLI]\n\n# OUTPUT\nPerintah siap salin aman (handle spasi) + paket yang perlu diinstal + flag penting + dry run."],
-[18,"18. Bot Otomatisasi & Webhook","Coding","Automation","Bot lengkap anti-crash, anti-spam.","# PERAN\nAutomation Engineer untuk [WHATSAPP / TELEGRAM / DISCORD / GOOGLE_SHEETS].\n\n# SPESIFIKASI\nPlatform: [NODE_JS / PYTHON / APPS_SCRIPT]\nTrigger: [CONTOH: /catat, pesan masuk, jadwal harian]\nAlur: [INPUT -> PROSES -> OUTPUT]\nStorage: [JSON_LOKAL / SQLITE / SHEETS / SUPABASE]\nHosting: [TERMUX / VPS_KECIL / SERVERLESS]\n\n# OUTPUT\nKode bot lengkap anti-crash + setup token via .env + cara jalan stabil."],
-[19,"19. Prompt AI Image Generation","Image","Midjourney / Flux","3 variasi Inggris + terjemahan gaya.","# PERAN\nCreative Director & Prompt Engineer [MIDJOURNEY / FLUX / IMAGEN / DALL-E / LAINNYA].\n\n# KONSEP\nSubjek: [OBJEK / KARAKTER / PRODUK]\nPose: [DESKRIPSI]\nLatar: [DESKRIPSI]\nGaya: [FOTOREALISTIK / ILUSTRASI / 3D / MINIMALIS / EDITORIAL]\nLighting: [GOLDEN_HOUR / STUDIO / NEON / MOODY]\nRasio: [1:1 / 16:9 / 9:16] untuk [POSTER / THUMBNAIL / KATALOG / WALLPAPER]\nHindari: [TEKS_CACAT / WATERMARK / OBJEK_TERTENTU]\n\n# OUTPUT\n3 variasi prompt Inggris (subjek, komposisi, kamera, lighting, warna, mood, negative prompt) + terjemahan gaya."],
-[20,"20. Prompt AI Video Generation","Video","Veo / Sora","Prompt per klip + transisi.","# PERAN\nFilm Director & AI Video Prompt Specialist ([VEO / SORA / KLING / RUNWAY / FLOW]).\n\n# KONSEP\nCerita: [APA_YANG_TERJADI]\nKarakter: [CIRI_FISIK / PAKAIAN / WARNA]\nDurasi: [CONTOH: 5-10 DETIK, 16:9 / 9:16]\nGaya: [SINEMATIK / DOKUMENTER / ANIME / IKLAN_PRODUK]\nAudio: [DESKRIPSI_SUARA]\n\n# OUTPUT\nPrompt per klip Inggris: shot size, kamera, aksi, lighting, kontinuitas, atmosfer + transisi."],
-[21,"21. Skrip Video, Cerita & Dialog","Bisnis","Screenwriter","Logline + naskah + hook 3 detik.","# PERAN\nScreenwriter & Storytelling Director.\n\n# BRIEF\nFormat: [FILM_PENDEK / REELS_TIKTOK / YOUTUBE / CERPEN]\nGenre: [ACTION / DRAMA / THRILLER / KOMEDI / INSPIRATIF]\nDurasi: [DURASI_ATAU_JUMLAH_KATA]\nPremis: [DESKRIPSI]\nKarakter: [NAMA_DAN_SIFAT]\nEnding: [HAPPY / TWIST / MENGGANTUNG / PENUH_MAKNA]\n\n# OUTPUT\n1. Logline 1 kalimat.\n2. Naskah per adegan: Visual, Dialog, Kamera, SFX.\n3. Hook 3 detik pertama."],
-[22,"22. Copywriting, Caption & Konten Promosi","Bisnis","Copywriter","3 variasi tanpa klise.","# PERAN\nDirect-Response Copywriter.\n\n# DETAIL\nProduk: [NAMA_DAN_PENAWARAN]\nAudiens: [SIAPA_DAN_MASALAH_UTAMANYA]\nUSP: [KEUNGGULAN_1_3]\nPlatform: [INSTAGRAM / TIKTOK / WHATSAPP / LANDING_PAGE / EMAIL]\nGaya: [SANTAI / ELEGAN / TEGAS / RAMAH]\nCTA: [CONTOH: Chat WA / Daftar sekarang / Klik link]\n\n# OUTPUT\n3 variasi: Masalah-Solusi, Cerita/Emosional, Singkat. Tanpa klise / janji palsu."],
-[23,"23. Tutor Belajar Materi Baru","Belajar","Mentor AI","Roadmap + Sesi 1 + latihan mini.","# PERAN\nMentor pribadi sabar & terstruktur.\n\n# PROFIL\nTopik: [TOPIK]\nLevel: [NOL / PEMULA / MENENGAH]\nWaktu: [CONTOH: 45 MENIT] per hari\nTarget: [CONTOH: 30 hari bisa buat proyek X]\nGaya: [CONTOH_KASUS / LATIHAN_LANGSUNG / TEORI_SINGKAT]\n\n# OUTPUT\n1. Roadmap bertahap.\n2. Sesi 1 hari ini: ringkas + contoh + latihan mini.\n3. Stop tunggu jawaban sebelum lanjut."],
-[24,"24. Bedah Konsep Rumit Jadi Sederhana","Belajar","Pengajar AI","2 kalimat + analogi + cara kerja.","# PERAN\nPengajar ahli penyederhana konsep.\n\n# KONSEP\nKonsep: [TOPIK_ATAU_ISTILAH]\nLatar: [MISAL: siswa SMK / non-teknis / developer pemula]\nBingung: [BAGIAN_YANG_PALING_MEMBINGUNGKAN]\n\n# OUTPUT\n1. 2 kalimat tanpa jargon.\n2. 1 analogi + batasnya.\n3. Cara kerja 3-5 langkah.\n4. Contoh nyata + miskonsepsi."],
-[25,"25. Analisis Data, Strategi & Keputusan","Belajar","Analyst AI","Perbandingan + rekomendasi tegas.","# PERAN\nStrategic Analyst objektif & berbasis bukti.\n\n# SITUASI\nKeputusan: [DESKRIPSI]\nOpsi: [OPSI_A / OPSI_B / OPSI_C]\nData: [TEMPEL_DATA_ATAU_ANGKA]\nKriteria: [BIAYA / WAKTU / RISIKO / HASIL_JANGKA_PANJANG]\n\n# OUTPUT\n1. Perbandingan tiap opsi.\n2. Evaluasi berdasarkan kriteria.\n3. Rekomendasi tegas + alasan.\n4. Asumsi belum pasti + 1 langkah uji kecil."],
-[26,"26. Riset Perbandingan & Rekomendasi Objektif","Belajar","Research AI","Tabel + pilihan terbaik.","# PERAN\nIndependent Research Analyst tanpa bias.\n\n# RISET\nKategori: [TOOLS / LIBRARY / PRODUK / METODE]\nKandidat: [A, B, C / CARIKAN_3_TERBAIK]\nKebutuhan: [KEBUTUHAN_DAN_BUDGET]\nSyarat: [SYARAT_DAN_PANTANGAN]\n\n# OUTPUT\n1. Tabel perbandingan padat.\n2. Pilihan terbaik untuk skenario saya.\n3. Pisah fakta vs verifikasi ulang."],
-[27,"27. Rencana Kerja, Jadwal & Target Realistis","Produktivitas","Planner AI","Milestone + rutinitas + darurat.","# PERAN\nPerformance Coach & Project Planner.\n\n# TARGET\nTujuan: [TARGET_SPESIFIK_DAN_ANGKA]\nDeadline: [DEADLINE / DURASI]\nWaktu: [JAM_PER_HARI / HARI_TERSEDIA]\nHambatan: [HAMBATAN]\nAwal: [POSISI_SEKARANG]\n\n# OUTPUT\n1. Milestone mingguan realistis.\n2. Rutinitas harian/mingguan.\n3. Indikator evaluasi + rencana darurat."],
-[28,"28. Menulis / Merapikan Pesan & Email Profesional","Produktivitas","Editor AI","2 versi: standar + ringkas.","# PERAN\nEditor Komunikasi Profesional.\n\n# KONTEKS\nJenis: [EMAIL / CHAT_WA / SURAT_RESMI / DM]\nPenerima: [GURU / KLIEN / ATASAN / REKAN / TEMAN]\nTujuan: [MENGAJUKAN / MENOLAK / MENAGIH / KLARIFIKASI / TERIMA_KASIH]\nPoin: [POIN_1, POIN_2]\nNada: [SOPAN_FORMAL / RAMAH_PROFESIONAL / TEGAS_TANPA_KASAR]\nDraf: [TEMPEL_DRAF]\n\n# OUTPUT\n2 versi siap kirim: standar + ringkas. Tanpa bertele-tele."],
-[29,"29. Brainstorming Ide Kreatif & Inovatif","Produktivitas","Creative AI","10 ide: Praktis / Beda / Eksperimental.","# PERAN\nCreative Strategist & Product Thinker.\n\n# TOPIK\nArea: [CONTOH: ide fitur app / konten / bisnis kecil / proyek portofolio]\nAudiens: [TARGET]\nResource: [MODAL / SKILL / WAKTU]\nJangan ulang: [IDE_BIASA]\n\n# OUTPUT\n[ JUMLAH, mis. 10 ] ide: Praktis / Diferensiasi / Eksperimental. Tiap ide 2 kalimat: konsep + alasan menarik."],
-[30,"30. Prompt Engineer (Upgrade & Evaluasi Prompt)","Produktivitas","Prompt Engineer","3 kelemahan + upgrade + tips.","# PERAN\nSenior Prompt Engineer (Gemini, ChatGPT, Claude, DeepSeek).\n\n# TUGAS\nPerbaiki prompt kasar jadi paling efektif & anti-halusinasi.\n\n# KASAR\n[TEMPEL_IDE_ATAU_PROMPT_KASAR]\n\n# TARGET\nAI: [SEMUA_AI / GEMINI / CHATGPT / CLAUDE / MODEL_CODING]\nHasil ideal: [OUTPUT_IDEAL]\nMasalah lama: [TERPOTONG / NGAWUR / TERLALU_UMUM]\n\n# OUTPUT\n1. 3 kelemahan utama.\n2. 1 versi upgrade siap salin.\n3. 1 tips konsistensi."],
+try{if(localStorage.getItem('pv-theme')==='dark')document.body.classList.add('dark')}catch(e){}
+</script>
+<button type="button" class="float-menu" id="floatBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="float-logo">PROMPT<span>VAULT</span></div>
+<button type="button" class="float-theme" id="themeBtn" aria-label="Ubah mode tampilan" aria-pressed="false"><svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+<div class="spacer"></div>
 
-// 31-60 = GAMBAR dari file tambahanmu (judul persis file)
-[31,"31. Fotografi Produk Komersial / Studio","Image","Midjourney / Flux","Produk studio fotorealistik + negative prompt.","# PERAN\nCommercial Product Photographer & AI Prompt Engineer.\n\n# KONSEP\nProduk: [NAMA_PRODUK_DAN_MATERIAL]\nProperti: [ELEMEN_DEKORASI, mis. percikan air / daun / batu alam]\nLatar: [WARNA_ATAU_PERMUKAAN_STUDIO]\nLighting: [SOFTBOX / DRAMATIC_RIM_LIGHT / NATURAL_SUNLIGHT]\nWarna: [PALET_WARNA]\nRasio: [1:1 / 4:5 / 16:9]\n\n# OUTPUT\n3 variasi prompt Inggris fotorealistik (lensa makro/85mm, komposisi, lighting, tekstur, DOF) + negative prompt (tanpa teks acak/watermark)."],
-[32,"32. Potret Manusia Fotorealistik","Image","Midjourney / Flux","Kulit alami, mata tajam, bokeh realistis.","# KONSEP\nSubjek: [USIA, GENDER, EKSPRESI, CIRI_FISIK]\nPakaian: [DETAIL_PAKAIAN]\nPose: [CLOSE_UP / MEDIUM_SHOT, eye-level / low-angle]\nLokasi: [INDOOR / OUTDOOR_SPESIFIK]\nLighting: [GOLDEN_HOUR / WINDOW_LIGHT / STUDIO_REMBRANDT]\nKarakter: [CANDID / EDITORIAL / FILM_35MM]\nRasio: [2:3 / 4:5 / 16:9]\n\n# OUTPUT\nPrompt Inggris detail: tekstur kulit alami, mata tajam, bokeh realistis, tone natural (hindari plastik/AI berlebihan)."],
-[33,"33. Poster / Thumbnail YouTube & Sosmed","Image","Midjourney / Ideogram","Kontras tinggi + copy space bersih.","# KONSEP\nTopik: [TOPIK_KONTEN]\nFokus: [OBJEK / EKSPRESI_KARAKTER]\nEmosi: [MENEGANGKAN / SERU / MEWAH / INFORMATIF]\nCopy space: [KIRI / KANAN / ATAS]\nPalet: [WARNA_UTAMA_DAN_AKSEN]\nRasio: [16:9 / 9:16]\n\n# OUTPUT\nPrompt Inggris background tajam, kontras tinggi, komposisi dinamis, area bersih untuk judul."],
-[34,"34. Logo Minimalis & Identitas Brand","Image","Ideogram / Midjourney","Flat vector, geometris bersih.","# KONSEP\nBrand: [NAMA_BRAND]\nBidang: [BIDANG_USAHA]\nKesan: [MODERN / ELEGAN / RAMAH / TEKNOLOGI]\nSimbol: [SIMBOL_YANG_DIINGINKAN]\nWarna: [HEX_ATAU_NAMA_WARNA]\nLatar: [PUTIH_BERSIH / HITAM_SOLID]\n\n# OUTPUT\n3 prompt Inggris flat vector logo, geometris bersih, mudah diskalakan, tanpa 3D rumit."],
-[35,"35. Ilustrasi Karakter / Maskot","Image","Midjourney / Flux","Karakter konsisten di gambar berikutnya.","# KONSEP\nKarakter: [MISAL: kucing barista / robot asisten / pahlawan muda]\nGaya: [FLAT_VECTOR / ANIME / CARTOON_3D / WATERCOLOR]\nPose: [POSE_DAN_EKSPRESI]\nPalet: [WARNA]\nLatar: [LATAR_POLOS / LINGKUNGAN_CERITA]\n\n# OUTPUT\nPrompt Inggris: proporsi, lineart, warna, lighting, rendering agar mudah dikonsistenkan."],
-[36,"36. Desain Karakter Turnaround Sheet","Image","Midjourney / Flux","Front, Side, Back view konsisten.","# KONSEP\nDeskripsi tetap: [DETAIL_LENGKAP_WAJAH, RAMBUT, BAJU, SEPATU, WARNA]\nGaya: [ANIME / 3D_PIXAR / REALISTIC_CONCEPT_ART]\nSudut: [FRONT, SIDE, BACK VIEW]\nLatar: [ABU_ABU_NETRAL / PUTIH_BERSIH]\n\n# OUTPUT\nPrompt Inggris character reference sheet, proporsi konsisten."],
-[37,"37. Mockup UI / Aplikasi / Website","Image","Midjourney / Flux","Mockup bersih, hierarki jelas.","# KONSEP\nProduk: [NAMA_APP / WEBSITE]\nLayar: [HOME / DETAIL / DASHBOARD]\nPerangkat: [HP / LAPTOP / TABLET]\nGaya: [MINIMALIS / GLASSMORPHISM / DARK]\nWarna: [PALET_WARNA]\n\n# OUTPUT\nPrompt Inggris mockup UI realistis, spacing rapi, teks dummy rapi, shadow lembut."],
-[38,"38. Fotografi Makanan & Minuman","Image","Midjourney / Flux","Food porn, uap, tekstur nyata.","# KONSEP\nMakanan: [NAMA_MAKANAN / MINUMAN]\nPenyajian: [PIRING / GELAS / MEJA]\nLatar: [KAYU / MARBLE / KAFE]\nLighting: [WINDOW_LIGHT / WARM / STUDIO]\nGaya: [FOOD_PORN / EDITORIAL / HOMEMADE]\n\n# OUTPUT\nPrompt Inggris fotorealistik: tekstur, uap, detail, warna menggugah selera."],
-[39,"39. Arsitektur & Eksterior Bangunan","Image","Midjourney / Flux","Garis stabil, pantulan kaca realistis.","# KONSEP\nBangunan: [DESKRIPSI_BANGUNAN]\nSudut: [LOW_ANGLE / DRONE / EYE_LEVEL]\nWaktu: [PAGI / SENJA / MALAM]\nCuaca: [CERAH / HUJAN / BERKABUT]\nGaya: [FOTOGRAFI_ARSITEKTUR / 3D_RENDER]\n\n# OUTPUT\nPrompt Inggris showcase arsitektur profesional, garis stabil, material nyata."],
-[40,"40. Desain Interior Ruangan","Image","Midjourney / Flux","Ruang terasa luas & nyaman.","# KONSEP\nRuangan: [KAMAR / RUANG_TAMU / KAFE / KANTOR]\nGaya: [SCANDINAVIAN / JAPANDI / INDUSTRIAL / MEWAH]\nWarna: [PALET_WARNA]\nFurnitur: [DAFTAR_FURNITUR]\nLighting: [ALAMI / LAMPU_HANGAT]\n\n# OUTPUT\nPrompt Inggris interior fotorealistik, proporsi benar, material nyata."],
-[41,"41. Wallpaper Estetik Desktop / HP","Image","Midjourney / Flux","Calm, bersih, gak rame.","# KONSEP\nTema: [ALAM / ABSTRAK / MINIMAL / KOTA]\nWarna: [PALET_WARNA]\nMood: [CALM / ENERGIK / MEWAH / DREAMY]\nRasio: [16:9 DESKTOP / 9:16 HP]\n\n# OUTPUT\nPrompt Inggris wallpaper estetik, komposisi bersih, area kosong untuk ikon."],
-[42,"42. Pemandangan Alam Sinematik","Image","Midjourney / Flux","Landscape dramatis, atmosfer kuat.","# KONSEP\nLokasi: [GUNUNG / PANTAI / HUTAN / DANAU]\nWaktu: [GOLDEN_HOUR / BLUE_HOUR / KABUT]\nCuaca: [CERAH / HUJAN / SALJU]\nMood: [EPIC / CALM / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris landscape sinematik, depth, atmosfer, detail alam nyata."],
-[43,"43. Cyberpunk / Sci-Fi / Kota Futuristik","Image","Midjourney / Flux","Neon, hujan, refleksi jalan.","# KONSEP\nKota: [NAMA_KOTA / KOTA_FIKSI]\nWaktu: [MALAM_HUJAN / SENJA_NEON]\nSubjek: [KARAKTER / KENDARAAN / BANGUNAN]\nWarna neon: [CYAN / MAGENTA / KUNING]\n\n# OUTPUT\nPrompt Inggris cyberpunk: neon, refleksi basah, kabut, detail futuristik."],
-[44,"44. Fantasi Epik / Concept Art","Image","Midjourney / Flux","Dunia epik, skala besar.","# KONSEP\nDunia: [KERAJAAN / HUTAN_AJAIB / ISTANA_LANGIT]\nKarakter: [PENYIHIR / KESATRIA / NAGA]\nMood: [EPIC / GELAP / MAGIS]\nGaya: [CONCEPT_ART / PAINTING / 3D]\n\n# OUTPUT\nPrompt Inggris fantasi epik, komposisi dramatis, lighting magis."],
-[45,"45. Ilustrasi Buku Anak / Storytelling","Image","Midjourney / Flux","Hangat, ramah anak.","# KONSEP\nCerita: [RINGKASAN_CERITA]\nKarakter: [ANAK / HEWAN / MAKHLUK_LUCU]\nGaya: [WATERCOLOR / FLAT / STORYBOOK]\nWarna: [PASTEL / CERAH]\n\n# OUTPUT\nPrompt Inggris ilustrasi buku anak, ekspresi hangat, aman untuk anak."],
-[46,"46. Stiker / Die-Cut Vector Art","Image","Ideogram / Flux","Stiker tebal putih, gampang dipotong.","# KONSEP\nObjek: [KARAKTER / BENDA / TEKS]\nGaya: [CUTE / RETRO / MINIMAL]\nWarna: [PALET_WARNA]\nTeks di stiker: [TEKS_SINGKAT / TANPA_TEKS]\n\n# OUTPUT\nPrompt Inggris die-cut sticker, outline putih tebal, latar transparan/putih, vector bersih."],
-[47,"47. Kaos / Merchandise / Streetwear Graphic","Image","Midjourney / Flux","Desain kaos siap sablon.","# KONSEP\nDesain: [TEKS / GRAFIS / KARAKTER]\nTema: [SIANTAR_CITY / MUSIK / GAMING / STREET]\nWarna kaos: [HITAM / PUTIH / NAVY]\nGaya: [BOLD / VINTAGE / MINIMAL]\n\n# OUTPUT\nPrompt Inggris mockup kaos + desain grafis tajam, penempatan tengah, warna sablon jelas."],
-[48,"48. Packaging / Kemasan Produk","Image","Midjourney / Flux","Kemasan premium, mudah dibaca.","# KONSEP\nProduk: [NAMA_PRODUK]\nKemasan: [BOTOL / BOX / POUCH / KALENG]\nBrand: [NAMA_BRAND]\nWarna: [PALET_WARNA]\nGaya: [MINIMAL / MEWAH / PLAYFUL]\n\n# OUTPUT\nPrompt Inggris packaging mockup, tipografi rapi, material nyata, studio light."],
-[49,"49. Fashion Editorial / Lookbook","Image","Midjourney / Flux","Editorial majalah, pose tegas.","# KONSEP\nModel: [GENDER / USIA / GAYA]\nOutfit: [DETAIL_PAKAIAN]\nLokasi: [STUDIO / JALAN / KAFE]\nMood: [ELEGAN / STREET / MEWAH]\n\n# OUTPUT\nPrompt Inggris fashion editorial, pose, lighting studio, warna kulit natural."],
-[50,"50. Foto Makro / Detail Tekstur Ekstrem","Image","Midjourney / Flux","Detail super tajam.","# KONSEP\nObjek: [BUNGA / SERANGGA / TEKSTUR_KULIT / PRODUK]\nLensa: [MAKRO_100MM / CLOSE_UP]\nLatar: [BOKEH / GELAP / ALAM]\nLighting: [RING_LIGHT / ALAMI]\n\n# OUTPUT\nPrompt Inggris makro fotorealistik, detail ekstrem, DOF dangkal."],
-[51,"51. Isometric 3D / Miniatur Diorama","Image","Midjourney / Flux","Miniatur lucu, isometric.","# KONSEP\nAdegan: [KAFE / KAMAR / KOTA_KECIL]\nGaya: [ISOMETRIC_3D / CLAY / LOW_POLY]\nWarna: [PASTEL / CERAH]\nDetail: [DAFTAR_OBJEK_MINI]\n\n# OUTPUT\nPrompt Inggris isometric diorama, sudut 45 derajat, lighting lembut."],
-[52,"52. Seni Kertas / Paper Cut Craft Layered","Image","Midjourney / Flux","Layer kertas berlapis.","# KONSEP\nTema: [ALAM / HEWAN / KOTA]\nWarna kertas: [PALET_WARNA]\nLayer: [JUMLAH_LAYER]\nGaya: [PAPER_CUT / KIRIGAMI]\n\n# OUTPUT\nPrompt Inggris paper cut layered, bayangan antar layer, tekstur kertas nyata."],
-[53,"53. Anime Scene / Key Visual","Image","Midjourney / Flux","Key visual anime, warna hidup.","# KONSEP\nKarakter: [NAMA / USIA / PAKAIAN]\nAdegan: [SEKOLAH / KOTA / ALAM]\nMood: [CERIA / SEDIH / EPIC]\nGaya: [ANIME_MODERN / GHIBLI / SHONEN]\n\n# OUTPUT\nPrompt Inggris anime key visual, lineart bersih, warna hidup, komposisi sinematik."],
-[54,"54. Foto Vintage / Analog Film 90an","Image","Midjourney / Flux","Grain film, warna pudar.","# KONSEP\nSubjek: [ORANG / TEMPAT / BENDA]\nEra: [80AN / 90AN / 2000AN]\nKamera: [FILM_35MM / DISPOSABLE]\nMood: [NOSTALGIA / CANDID]\n\n# OUTPUT\nPrompt Inggris analog film, grain, flash langsung, warna pudar natural."],
-[55,"55. Infografis / Ilustrasi Edukasi Bersih","Image","Ideogram / Flux","Infografis mudah dibaca.","# KONSEP\nTopik: [TOPIK_EDUKASI]\nData: [ANGKA / FAKTA_UTAMA]\nAudiens: [ANAK / UMUM / PROFESIONAL]\nGaya: [FLAT / MINIMAL / COLORFUL]\n\n# OUTPUT\nPrompt Inggris infografis bersih, hierarki jelas, ikon konsisten, teks rapi."],
-[56,"56. Otomotif / Foto Kendaraan Sinematik","Image","Midjourney / Flux","Mobil garang, refleksi jalan.","# KONSEP\nKendaraan: [MOBIL / MOTOR / JENIS]\nWarna: [WARNA_KENDARAAN]\nLokasi: [JALAN / STUDIO / GUNUNG]\nWaktu: [MALAM / SENJA / SIANG]\n\n# OUTPUT\nPrompt Inggris otomotif sinematik, refleksi, motion blur halus, detail bodi."],
-[57,"57. Flat Lay / Top-Down Aesthetic","Image","Midjourney / Flux","Flat lay rapi, top-down.","# KONSEP\nObjek: [DAFTAR_BENDA]\nAlas: [MEJA_KAYU / KAIN / MARBLE]\nWarna: [PALET_WARNA]\nGaya: [MINIMAL / COZY / PRODUCTIVE]\n\n# OUTPUT\nPrompt Inggris flat lay top-down 90 derajat, komposisi rapi, bayangan lembut."],
-[58,"58. Eksperimen Seni Abstrak & Tekstur","Image","Midjourney / Flux","Abstrak, tekstur kuat.","# KONSEP\nMedium: [CAT_AIR / TINTA / 3D_FLUID]\nWarna: [PALET_WARNA]\nMood: [CHAOS / CALM / ENERGIK]\nTekstur: [KASAR / HALUS / MENGALIR]\n\n# OUTPUT\nPrompt Inggris seni abstrak, tekstur nyata, komposisi berani."],
-[59,"59. Rekonstruksi Suasana Sejarah / Dokumenter","Image","Midjourney / Flux","Autentik, tanpa elemen modern.","# KONSEP\nEra: [MISAL: 1920-an / 1970-an / KERAJAAN_KUNO]\nLokasi: [PASAR / PELABUHAN / JALAN_KOTA]\nProperti zaman: [DESKRIPSI_AKURAT]\nGaya: [HITAM_PUTIH_KLASIK / SEPIA / FILM_WARNA_KUNO]\n\n# OUTPUT\nPrompt Inggris historical documentary, atmosfer autentik, properti sesuai era, tanpa elemen modern."],
-[60,"60. Prompt Variasi & Konsistensi Gaya (Series)","Image","Midjourney / Flux","Style Lock identik di semua variasi.","# PERAN\nArt Director seri gambar seragam.\n\n# KONSEP\nTema seri: [MISAL: 4 musim / 5 varian produk / 4 adegan cerita]\nStyle Lock: [GAYA, PALET, LIGHTING, LENSA]\nVariasi: [LIST_VARIASI_1_SAMPAI_N]\n\n# OUTPUT\nPrompt Inggris tiap variasi, blok Style Lock identik agar satu seri pemotretan."],
+<nav class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu PROMPT VAULT">
+<button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="drawer-head"><h3>PROMPT<br>VAULT</h3><p id="drawerSub"></p></div>
+<div class="label">MENU UTAMA</div>
+<div id="drawerMain"></div>
+<div class="label">KATEGORI</div>
+<div id="drawerCats"></div>
+</nav>
+<div class="overlay" id="overlay"></div>
 
-// 61-90 = VIDEO dari file tambahanmu
-[61,"61. Adegan Sinematik Film (General Cinematic)","Video","Veo / Sora / Kling","Shot size + kamera halus + lingkungan hidup.","# PERAN\nFilm Director & AI Video Prompt Specialist ([VEO / SORA / KLING / RUNWAY]).\n\n# KONSEP\nCerita: [APA_YANG_TERJADI]\nSubjek: [CIRI_FISIK_DAN_PAKAIAN]\nLokasi & waktu: [LOKASI_DAN_WAKTU]\nDurasi & rasio: [5_10_DETIK | 16:9 / 9:16]\nMood: [DRAMATIS / HANGAT / DINGIN / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris: shot size, kamera halus, aksi spesifik, gerakan lingkungan (angin/uap/debu), lighting konsisten."],
-[62,"62. Iklan Produk Komersial (B-Roll Produk)","Video","Veo / Runway","B-Roll premium, makro, slow motion.","# KONSEP\nProduk: [NAMA_PRODUK]\nAdegan: [TUANG / PUTAR / BUKA / PAKAI]\nLatar: [STUDIO / DAPUR / ALAM]\nKamera: [MAKRO / ORBIT / DOLLY]\nDurasi: [5_10_DETIK]\nMood: [PREMIUM / FRESH / MEWAH]\n\n# OUTPUT\nPrompt Inggris B-Roll iklan, detail produk tajam, gerakan halus, lighting studio."],
-[63,"63. Transisi Lokasi / Scene Match Cut","Video","Veo / Sora","Match cut mulus antar lokasi.","# KONSEP\nAdegan A: [LOKASI_A + AKSI]\nAdegan B: [LOKASI_B + AKSI]\nElemen penyambung: [GERAKAN / OBJEK / WARNA_SAMA]\nDurasi: [JUMLAH_DETIK]\n\n# OUTPUT\nPrompt Inggris match cut, gerakan & framing sama, transisi tak terasa."],
-[64,"64. Establishing Shot Drone / Aerial","Video","Sora / Kling","Drone megah, establishing shot.","# KONSEP\nLokasi: [KOTA / PANTAI / GUNUNG / DESA]\nWaktu: [PAGI / SENJA / MALAM]\nGerakan drone: [NAIK / MAJU / ORBIT]\nMood: [EPIC / CALM / MEGAH]\n\n# OUTPUT\nPrompt Inggris drone aerial, gerakan stabil, skala besar, lighting natural."],
-[65,"65. Aksi & Kejar-Kejaran Dinamis","Video","Veo / Kling","Aksi cepat tapi tetap jelas.","# KONSEP\nAksi: [LARI / KEJAR / LOMPAT / BALAP]\nSubjek: [KARAKTER / KENDARAAN]\nLokasi: [JALAN / GANG / HUTAN]\nKamera: [FOLLOW / HANDHELD / DRONE]\n\n# OUTPUT\nPrompt Inggris aksi dinamis, gerakan jelas, tidak terlalu cepat, stabil."],
-[66,"66. Talking Head / Presenter AI (Dialog)","Video","Veo / Sora","Presenter ngomong natural, lip-sync rapi.","# KONSEP\nPresenter: [USIA / GENDER / PAKAIAN]\nTopik: [TOPIK_YANG_DIBAHAS]\nDialog: [TEKS_DIALOG]\nLatar: [STUDIO / KANTOR / KAFE]\nGaya: [FORMAL / SANTAI / ENERGIK]\n\n# OUTPUT\nPrompt Inggris talking head, ekspresi natural, gerakan tangan wajar, audio jelas."],
-[67,"67. Timelapse Perubahan Waktu / Cuaca","Video","Sora / Kling","Timelapse halus, cahaya bergeser.","# KONSEP\nLokasi: [KOTA / LANGIT / BANGUNAN / ALAM]\nPerubahan: [SIANG_KE_MALAM / CERAH_KE_HUJAN / MUSIM]\nDurasi: [JUMLAH_DETIK]\nKamera: [STATIC / SLOW_ZOOM]\n\n# OUTPUT\nPrompt Inggris timelapse, transisi cahaya halus, gerakan awan natural."],
-[68,"68. Slow Motion Dramatis","Video","Veo / Sora","Slow motion emosional.","# KONSEP\nMomen: [AIR_TUMPAH / RAMBUT_TERTIUP / LOMPAT]\nSubjek: [KARAKTER / OBJEK]\nKecepatan: [0.25X / 0.5X]\nMood: [DRAMATIS / ROMANTIS / EPIC]\n\n# OUTPUT\nPrompt Inggris slow motion, detail gerakan halus, lighting dramatis."],
-[69,"69. Video Makanan / Kuliner Menggugah Selera","Video","Veo / Runway","Makanan keliatan enak banget.","# KONSEP\nMakanan: [NAMA_MAKANAN]\nAdegan: [POTONG / TUANG_SAUS / UAP_NAIK]\nLatar: [DAPUR / RESTO / MEJA]\nKamera: [MAKRO / TOP_DOWN / DOLLY]\n\n# OUTPUT\nPrompt Inggris kuliner, tekstur, uap, warna menggugah selera."],
-[70,"70. Animasi 2D / Anime Scene","Video","Kling / Runway","Anime bergerak halus.","# KONSEP\nKarakter: [NAMA / PAKAIAN / EKSPRESI]\nAdegan: [JALAN / NGOBROL / AKSI]\nGaya: [ANIME_MODERN / GHIBLI / CHIBI]\nLatar: [SEKOLAH / KOTA / ALAM]\n\n# OUTPUT\nPrompt Inggris animasi 2D, gerakan halus, ekspresi hidup, warna anime."],
-[71,"71. Animasi 3D Karakter Lucu / Pixar Style","Video","Kling / Sora","Karakter 3D lucu, ekspresif.","# KONSEP\nKarakter: [HEWAN / ROBOT / ANAK]\nSifat: [LUCU / PEMALU / JAHIL]\nAdegan: [MAIN / JATUH / TERTAWA]\nGaya: [PIXAR / 3D_CLAY]\n\n# OUTPUT\nPrompt Inggris 3D lucu, gerakan kartun natural, mata ekspresif."],
-[72,"72. Video Loop Estetik (Lo-fi / Ambient)","Video","Runway / Pika","Loop mulus, ambient tenang.","# KONSEP\nAdegan: [HUJAN_DI_JENDELA / KAFE / LAUT / API_UNGGUN]\nMood: [CALM / LO-FI / NOSTALGIA]\nDurasi loop: [JUMLAH_DETIK]\n\n# OUTPUT\nPrompt Inggris loop seamless, gerakan berulang halus, atmosfer tenang."],
-[73,"73. Video Fashion / Lookbook Bergerak","Video","Veo / Kling","Model jalan, outfit bergerak.","# KONSEP\nModel: [GENDER / GAYA]\nOutfit: [DETAIL_PAKAIAN]\nLokasi: [RUNWAY / JALAN / STUDIO]\nKamera: [FOLLOW / SLOW_PAN]\n\n# OUTPUT\nPrompt Inggris fashion video, gerakan kain natural, pose percaya diri."],
-[74,"74. Video Otomotif / Rolling Shot","Video","Veo / Kling","Mobil jalan, rolling shot stabil.","# KONSEP\nKendaraan: [MOBIL / MOTOR]\nJalan: [TOL / GUNUNG / KOTA_MALAM]\nKecepatan: [PELAN / KENCANG]\nKamera: [ROLLING / DRONE_FOLLOW]\n\n# OUTPUT\nPrompt Inggris otomotif, motion blur jalan, bodi tajam, suara mesin (jika ada)."],
-[75,"75. Video Alam / Satwa Liar (Dokumenter)","Video","Sora / Veo","Dokumenter alam natural.","# KONSEP\nSatwa / alam: [HEWAN / LANSKAP]\nPerilaku: [BERBURU / MAKAN / TERBANG]\nLokasi: [HUTAN / LAUT / SAVANA]\nGaya: [DOKUMENTER / BBC_STYLE]\n\n# OUTPUT\nPrompt Inggris dokumenter alam, gerakan hewan natural, lighting alami."],
-[76,"76. Horror / Thriller / Suspense Shot","Video","Veo / Sora","Tegang, gelap, jangan gore.","# KONSEP\nLokasi: [RUMAH_TUA / HUTAN / LORONG]\nAncaman: [BAYANGAN / SUARA / SOSOK]\nKarakter: [KORBAN / PENASARAN]\nMood: [TEGANG / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris horror suspense, lighting gelap, bayangan, ketegangan tanpa gore berlebihan."],
-[77,"77. Video Musik / Visual Abstrak Ritmis","Video","Runway / Pika","Visual ngikutin beat.","# KONSEP\nMusik: [GENRE / BPM]\nVisual: [ABSTRAK / NEON / PARTIKEL]\nMood: [ENERGIK / DREAMY / GELAP]\n\n# OUTPUT\nPrompt Inggris visual musik, gerakan sinkron beat, warna ritmis."],
-[78,"78. Video Tutorial / Hands-On POV (Close-Up)","Video","Veo / Runway","POV tangan, jelas step-by-step.","# KONSEP\nTutorial: [MASAK / RAKIT / MAKEUP / SERVIS]\nTangan: [TANGAN_KANAN / DUA_TANGAN]\nAlat: [DAFTAR_ALAT]\nKamera: [POV_TOP_DOWN / CLOSE_UP]\n\n# OUTPUT\nPrompt Inggris POV tutorial, tangan stabil, langkah jelas, fokus tajam."],
-[79,"79. Reveal Logo / Bumper Intro 3D","Video","Runway / Pika","Intro 3 detik, bersih, stabil di akhir.","# KONSEP\nIdentitas: [SIMBOL_LOGO / TEKS_UTAMA]\nAnimasi: [CAHAYA_NEON / CAIRAN_LOGAM / PARTIKEL_EMAS / MINIMAL_FLAT]\nWarna: [WARNA_UTAMA_DAN_LATAR]\nDurasi: [3_5_DETIK]\n\n# OUTPUT\nPrompt Inggris intro profesional, fokus tengah, berhenti stabil di frame akhir."],
-[80,"80. Video Real Estate / Tur Ruangan Halus","Video","Veo / Sora","Tur ruangan gimbal stabil.","# KONSEP\nProperti: [RUMAH / VILA / KAFE / KANTOR]\nRute: [MELUNCUR_MASUK_DARI_PINTU_KE_RUANG_UTAMA]\nLighting: [TERANG_ALAMI_HANGAT]\n\n# OUTPUT\nPrompt Inggris tur properti, gimbal stabil, tanpa distorsi dinding, luas & nyaman."],
-[81,"81. Video Image-to-Video (Menghidupkan Foto)","Video","Kling / Runway","Foto jadi hidup, wajah tetap sama.","# KONSEP\nFoto sumber: [JELASKAN_ISI_FOTO_YANG_DIUPLOAD]\nWajib bergerak: [RAMBUT / AWAN / AIR / MATA / KAMERA_ZOOM_HALUS]\nWajib diam: [WAJAH / BENTUK_PRODUK / TEKS_LOGO]\nKecepatan: [SANGAT_HALUS_NATURAL]\n\n# OUTPUT\nPrompt Inggris Image-to-Video, cegah perubahan wajah/bentuk, hanya gerakan hidup realistis."],
-[82,"82. Video Storyboard Multi-Klip (Konsisten Karakter)","Video","Veo / Sora","Character Lock di semua klip.","# KONSEP\nJumlah klip: [3_SAMPAI_6_KLIP]\nCharacter Lock: [CIRI_FISIK, PAKAIAN, WARNA_TETAP]\nAlur: [AWAL -> TENGAH -> AKHIR]\nGaya & rasio: [SINEMATIK / ANIME | 9:16 / 16:9]\n\n# OUTPUT\nPecah Klip 1 sampai Klip [N]. Tiap klip ulang Character Lock + shot, aksi, durasi, transisi."],
-[83,"83. Video Edukasi / Explainer Visual","Video","Veo / Runway","Edukasi visual, metafora jelas.","# KONSEP\nTopik: [TOPIK_SINGKAT]\nMetafora: [MISAL: animasi bola bumi / aliran data / mesin bekerja]\nGaya: [3D_CLEAN / FLAT_ANIMASI / WHITEBOARD]\nAudiens: [ANAK / UMUM / PROFESIONAL]\n\n# OUTPUT\nPrompt Inggris explainer, visual metafora jelas, gerakan halus, teks minimal."],
-[84,"84. Video Retro VHS / Found Footage","Video","Runway / Pika","VHS jadul, grain, tracking.","# KONSEP\nAdegan: [KELUARGA / JALAN / RUMAH_LAMA]\nEra: [80AN / 90AN]\nCacat VHS: [GRAIN / TRACKING / TANGGAL]\nMood: [NOSTALGIA / CREEPY]\n\n# OUTPUT\nPrompt Inggris VHS found footage, grain, warna pudar, goyangan handheld."],
-[85,"85. Video Fantasy / Sci-Fi Epic World","Video","Sora / Veo","Dunia epik bergerak.","# KONSEP\nDunia: [KERAJAAN_TERBANG / KOTA_MASA_DEPAN]\nKarakter: [KESATRIA / ROBOT / NAGA]\nAksi: [TERBANG / BERTARUNG / JELAJAH]\nMood: [EPIC / MAGIS]\n\n# OUTPUT\nPrompt Inggris fantasy epic, skala besar, gerakan sinematik, lighting magis."],
-[86,"86. Video Before-After / Transformasi","Video","Veo / Kling","Transformasi jelas, before-after.","# KONSEP\nBefore: [KONDISI_AWAL]\nAfter: [KONDISI_AKHIR]\nObjek: [RUMAH / WAJAH / PRODUK / RUANGAN]\nTransisi: [WIPE / MORPH / CUT]\n\n# OUTPUT\nPrompt Inggris before-after, perubahan jelas, transisi mulus, lighting konsisten."],
-[87,"87. Video Hook 3 Detik Pertama (Reels / TikTok)","Video","Veo / Runway","Hook langsung stop scroll.","# KONSEP\nHook: [OBJEK_MENDEKAT_CEPAT / REAKSI_EKSPRESIF / VISUAL_TAK_TERDUGA]\nTopik: [TOPIK_KONTEN]\nGaya: [SHOCK / LUCU / PENASARAN]\n\n# OUTPUT\n3 variasi prompt video 3 detik (9:16) yang stop scroll sejak detik pertama."],
-[88,"88. Video Komedi / Reaksi Ekspresif","Video","Veo / Kling","Komedi natural, timing pas.","# KONSEP\nSituasi lucu: [DESKRIPSI_SINGKAT]\nReaksi: [MELONGO / BINGUNG / TERTAWA_MENAHAN / PANIK_LUCU]\nKamera: [ZOOM_IN_CEPAT_ALA_SITKOM / HANDHELD]\n\n# OUTPUT\nPrompt Inggris komedi, timing ekspresi jelas, gerakan tubuh natural, framing terang."],
-[89,"89. Video Arsitektur / Desain Eksterior-Interior","Video","Veo / Sora","Showcase arsitektur stabil.","# KONSEP\nBangunan: [DESKRIPSI_BANGUNAN]\nFokus gerak: [CAHAYA_MATAHARI_BERGESER / POHON_BERGOYANG / AIR_KOLAM]\nKamera: [SMOOTH_GLIDE_HORIZONTAL]\n\n# OUTPUT\nPrompt Inggris showcase arsitektur, garis stabil, pantulan kaca realistis."],
-[90,"90. Video dengan Desain Audio & SFX Terintegrasi","Video","Veo / Sora","Visual + Audio + SFX terpisah jelas.","# KONSEP\nVisual: [ADEGAN_SINGKAT]\nAmbience: [HUJAN / KOTA / ANGIN / KAFE]\nSFX: [LANGKAH_KAKI / PINTU / PERCIKAN / KLIK]\nDialog: [DIALOG]\n\n# OUTPUT\nPrompt Inggris pisahkan VISUAL, CAMERA, AUDIO/SFX untuk model video bersuara (Veo/Sora)."],
+<div class="wrap">
+<div class="hero"><small id="heroSmall"></small><h1>Isi form.<br>Jadi prompt.</h1><p>Pilih template, isi kolomnya, lalu salin prompt siap pakai untuk ChatGPT, Gemini, atau Claude.</p><p id="heroCounts" style="margin-top:6px;font-size:12px;opacity:.85"></p><button type="button" class="btn-hero" id="heroSearch">Cari Template</button><div class="pill-online"><span class="dot" aria-hidden="true"></span><span><span id="totalTop">0</span> template • <span id="favTop">0</span> favorit • Gratis • Tanpa Login • Data di perangkatmu</span></div></div>
+<div class="pills" id="pills" role="group" aria-label="Filter kategori"></div>
+<div class="search-box" id="searchBox"><input id="search" type="search" aria-label="Cari template" placeholder="Cari: produk, drone, hook, bisnis kecil, nama brand..." autocomplete="off" enterkeyhint="search"><button type="button" id="searchBtn">Cari</button></div>
+<div class="sec-title"><h3 id="gridTitle">Semua Template</h3><span id="total3"></span></div>
+<div id="grid"></div>
+<button type="button" class="more" id="moreBtn" hidden>Muat Lebih Banyak</button>
+<noscript><p class="foot">Aktifkan JavaScript untuk memakai PROMPT VAULT.</p></noscript>
+<p class="foot">PROMPT VAULT — template prompt untuk ChatGPT, Gemini, dan Claude.</p>
+</div>
 
-// 91-120 = IDE dari file tambahanmu
-[91,"91. Ide Konten Viral Harian (TikTok / Reels / Shorts)","Ide","Ide AI","Hook 3 detik + isi + CTA.","# PERAN\nShort-Form Content Strategist.\n\n# KONTEKS\nNiche: [NICHE]\nPenonton: [SIAPA_MEREKA_DAN_MASALAHNYA]\nGaya: [EDUKASI / HIBURAN / TUTORIAL / CERITA]\nJumlah: [10_ATAU_20_IDE]\n\n# OUTPUT\nTiap ide: Hook 3 detik, isi singkat, CTA. Bagi: Edukasi, Relatable, Kontroversi Ringan/Opini."],
-[92,"92. Ide Bisnis Kecil / Sampingan Modal Minim","Ide","Ide AI","10 ide + modal + 5 pelanggan pertama.","# KONTEKS\nModal: [NOMINAL_RP]\nWaktu: [JAM_PER_HARI]\nSkill: [DAFTAR_SKILL]\nLokasi: [KOTA / ONLINE / SEKOLAH_KAMPUS]\n\n# OUTPUT\n10 ide realistis: konsep, estimasi modal, cara dapat 5 pelanggan pertama, risiko utama."],
-[93,"93. Ide Proyek Portofolio Coding / Developer","Ide","Ide AI","Bukan To-Do List lagi.","# KONTEKS\nStack: [WEB / MOBILE / BACKEND / AI]\nLevel: [PEMULA / MENENGAH]\nTujuan: [LAMAR_KERJA / FREELANCE / TUGAS_AKHIR / SIDE_PROJECT]\n\n# OUTPUT\n7 ide app masalah nyata (bukan To-Do/Kalkulator): fitur MVP, nilai jual portofolio, estimasi kesulitan."],
-[94,"94. Ide Fitur Baru untuk Aplikasi yang Sudah Ada","Ide","Ide AI","Quick Win / Pembeda / Retensi.","# KONTEKS\nApp: [DESKRIPSI_APP]\nMasalah user: [KELUHAN_ATAU_HAMBATAN]\nBatasan: [RINGAN / TANPA_BACKEND_MAHAL / MOBILE_FIRST]\n\n# OUTPUT\n10 ide fitur: Quick Win, Pembeda Unik, Retensi."],
-[95,"95. Ide Nama Brand, Aplikasi & Tagline","Ide","Ide AI","15 nama + arti + tagline.","# KONTEKS\nBisnis: [DESKRIPSI]\nKesan: [MODERN / LOKAL_HANGAT / MEWAH / SIMPLE]\nBahasa: [INDONESIA / INGGRIS / CAMPURAN / KATA_BARU]\nHindari kata: [KATA_TERLARANG]\n\n# OUTPUT\n15 nama pendek mudah diingat dibagi 3 gaya, tiap nama + arti + 1 tagline."],
-[96,"96. Ide Cerita / Premis Film Pendek & Cerpen","Ide","Ide AI","10 premis + logline + twist.","# KONTEKS\nGenre: [DRAMA / THRILLER / SCI-FI / KOMEDI / HOROR / ROMANCE]\nLatar: [MISAL: Indonesia masa kini / desa / masa depan]\nFormat: [FILM_PENDEK / CERPEN / KOMIK / VIDEO_AI]\nHindari klise: [KLISE_YANG_DIHINDARI]\n\n# OUTPUT\n10 premis: Logline 1 kalimat + konflik + 1 twist mengejutkan."],
-[97,"97. Ide Desain Poster / Kampanye Visual","Ide","Ide AI","8 konsep + metafora + palet + headline.","# KONTEKS\nTema: [TEMA]\nPesan: [PESAN_YANG_INGIN_DISAMPAIKAN]\nAudiens: [REMAJA / UMUM / PROFESIONAL]\n\n# OUTPUT\n8 konsep visual: metafora gambar, palet, tipografi, headline singkat."],
-[98,"98. Ide Produk Digital untuk Dijual Online","Ide","Ide AI","10 produk + masalah + harga.","# KONTEKS\nKeahlian: [TOPIK]\nPlatform: [LYNK_ID / GUMROAD / SHOPEE / WA]\nPembeli: [PELAJAR / UMKM / KREATOR / UMUM]\n\n# OUTPUT\n10 ide produk digital (template, e-book, preset, toolkit, aset): masalah + saran harga."],
-[99,"99. Ide Otomatisasi Pekerjaan Sehari-Hari","Ide","Ide AI","Dari no-code sampai semi-teknis.","# KONTEKS\nTugas berulang: [DAFTAR_TUGAS_RUTIN]\nTools: [HP / LAPTOP / SHEETS / WA / TELEGRAM]\n\n# OUTPUT\n7 ide otomatisasi dari paling sederhana (tanpa coding) sampai semi-teknis + estimasi waktu hemat."],
-[100,"100. Ide Artikel Blog / Thread / Newsletter","Ide","Ide AI","12 judul klik tanpa clickbait palsu.","# KONTEKS\nTopik: [TOPIK]\nSudut pandang: [KONTEKS]\nTujuan: [EDUKASI / BANGUN_AUDIENS / JUALAN_HALUS]\n\n# OUTPUT\n12 ide judul klik tanpa clickbait palsu + 3 poin kerangka isi tiap judul."],
-[101,"101. Ide Video YouTube Long-Form","Ide","Ide AI","Judul + thumbnail + Hook 30 detik.","# KONTEKS\nNiche: [NICHE]\nDurasi: [8_15_MENIT]\nGaya: [TUTORIAL / DOKUMENTER / REVIEW / STORYTELLING]\n\n# OUTPUT\n10 ide video: Judul tajam + konsep thumbnail (max 3 kata + visual) + alur Hook 30 detik."],
-[102,"102. Ide Hook & Pembuka Presentasi / Konten","Ide","Ide AI","10 hook 4 variasi.","# KONTEKS\nTopik: [TOPIK]\nAudiens: [SIAPA]\nMitos/masalah: [MITOS_ATAU_MASALAH]\n\n# OUTPUT\n10 hook: Pertanyaan menusuk, Fakta mengejutkan, Cerita singkat, Kontras sebelum-sesudah."],
-[103,"103. Ide Solusi Masalah (Lateral Thinking)","Ide","Ide AI","7 solusi gak biasa, pilih 2 realistis.","# KONTEKS\nMasalah buntu: [DESKRIPSI_MASALAH]\nSolusi lama gagal: [SOLUSI_LAMA]\nBatasan: [BATASAN]\n\n# OUTPUT\n7 ide solusi di luar cara standar, lalu pilih 2 paling realistis untuk diuji minggu ini."],
-[104,"104. Ide Tema & Konten Website / Landing Page","Ide","Ide AI","5 konsep + mood + copy hero.","# KONTEKS\nUsaha: [NAMA_DAN_BIDANG]\nTujuan web: [DAPAT_LEAD / JUALAN / PORTOFOLIO / INFORMASI]\nKesan: [PROFESIONAL / HANGAT / MODERN / KREATIF]\n\n# OUTPUT\n5 konsep: mood visual, struktur section, copy hero, fitur interaktif peningkat kepercayaan."],
-[105,"105. Ide Promosi & Campaign Musiman / Event","Ide","Ide AI","7 kampanye + mekanisme + CTA.","# KONTEKS\nMomen: [LEBARAN / AKHIR_TAHUN / LAUNCHING / 17_AGUSTUS / DLL]\nProduk: [NAMA_PRODUK]\nBudget: [ORGANIK_GRATIS / BUDGET_KECIL]\n\n# OUTPUT\n7 ide kampanye (bundling, UGC, hitung mundur, dll) + mekanisme singkat + CTA."],
-[106,"106. Ide Riset Kata Kunci & Topik Trending","Ide","Ide AI","Keyword + topik yang dicari orang.","# KONTEKS\nNiche: [NICHE]\nPlatform: [YOUTUBE / TIKTOK / GOOGLE / BLOG]\nTarget: [TRAFFIC / FOLLOWER / JUALAN]\n\n# OUTPUT\n20 keyword + topik trending: volume kira-kira, intent, angle konten yang beda."],
-[107,"107. Ide Kolaborasi / Networking / Komunitas","Ide","Ide AI","Kolab yang win-win.","# KONTEKS\nBidang: [BIDANG]\nPartner ideal: [KREATOR / UMKM / KOMUNITAS]\nTujuan: [GROWTH / JUALAN / BELAJAR]\n\n# OUTPUT\n7 ide kolaborasi: bentuk, benefit tiap pihak, cara ajak yang sopan + contoh DM."],
-[108,"108. Ide Gamifikasi (Bikin Pengguna Ketagihan)","Ide","Ide AI","Bikin user balik terus.","# KONTEKS\nApp / konten: [DESKRIPSI_APP]\nPerilaku target: [BALIK_TIAP_HARI / SELESAIKAN_TUGAS / AJAK_TEMAN]\nBatasan: [TANPA_JUDI / ETIS / RINGAN]\n\n# OUTPUT\n8 ide gamifikasi: poin, streak, badge, level, leaderboard + risiko kecanduan & cara jaga etis."],
-[109,"109. Ide Peningkatan Penjualan & Konversi (CRO)","Ide","Ide AI","Naikin konversi tanpa bakar duit.","# KONTEKS\nProduk: [NAMA_PRODUK]\nFunnel sekarang: [TRAFFIC -> VIEW -> CHAT -> BELI]\nMasalah: [BANYAK_CHAT_GAK_BELI / CART_DITINGGAL]\n\n# OUTPUT\n10 ide CRO: perubahan halaman/chat/offer + cara ukur + prioritas dampak/usaha."],
-[110,"110. Ide Hadiah, Merch & Bonus Pelanggan","Ide","Ide AI","Hadiah yang kepake, bukan murahan.","# KONTEKS\nBisnis: [NAMA_BISNIS]\nBudget per hadiah: [NOMINAL_RP]\nKesan: [UNIK / BERGUNA / BERKESAN]\n\n# OUTPUT\n10 ide hadiah fisik + bonus digital yang tidak murahan dan benar-benar terpakai."],
-[111,"111. Ide Kursus Mini / Workshop / Materi Edukasi","Ide","Ide AI","Judul kelas + silabus + proyek.","# KONTEKS\nTopik dikuasai: [TOPIK]\nLevel peserta: [PEMULA / MENENGAH]\nDurasi: [60_MENIT / 3_HARI / 5_MODUL]\n\n# OUTPUT\n5 ide judul kelas + silabus ringkas + 1 proyek praktik + hasil nyata di akhir."],
-[112,"112. Ide Seri Konten 30 Hari Tanpa Kehabisan Bahan","Ide","Ide AI","Hari 1-30 tabel rapi.","# KONTEKS\nTopik besar: [TOPIK]\nFormat: [VIDEO_PENDEK / CAROUSEL / ARTIKEL / THREAD]\nAudiens: [TARGET]\n\n# OUTPUT\n30 ide berurutan (Hari 1-30): Hari, Pilar Konten, Judul/Ide, Tujuan (Jangkauan / Kepercayaan / Penjualan)."],
-[113,"113. Ide Desain UI Interaktif & Micro-Interaction","Ide","Ide AI","Bikin app terasa mahal tapi ringan.","# KONTEKS\nWeb / app: [DESKRIPSI]\nGaya: [MINIMALIS / GLASSMORPHISM / MODERN_TECH]\n\n# OUTPUT\n10 ide micro-interaction: hover, transisi tab, loading, empty state, feedback tombol — terasa mahal tapi ringan di HP."],
-[114,"114. Ide Script AI Agent / Asisten Pribadi","Ide","Ide AI","5 asisten AI khusus.","# KONTEKS\nMasalah harian: [CONTOH: belajar bahasa / atur jadwal / riset]\nGaya asisten: [TEGAS / SANTAI / ANALITIS]\n\n# OUTPUT\n5 ide asisten AI: peran utama, aturan batasan, input dari saya, format output otomatis."],
-[115,"115. Ide Eksperimen Konten Visual (A/B Testing)","Ide","Ide AI","6 variasi yang gampang dibandingin.","# KONTEKS\nProduk / channel: [NAMA]\nVisual lama: [DESKRIPSI_LAMA]\nMetrik: [CTR / WATCH_TIME / SAVE / SHARE]\n\n# OUTPUT\n6 ide eksperimen (sudut pandang, warna, komposisi, gaya teks) yang jelas bedanya agar mudah dibandingkan."],
-[116,"116. Ide Storytelling Brand (Tentang Kami / Profil)","Ide","Ide AI","5 sudut pandang + paragraf pembuka.","# KONTEKS\nAwal mula: [CERITA_SINGKAT]\nNilai: [NILAI]\nPerasaan pembaca: [PERCAYA / BANGGA / DEKAT]\n\n# OUTPUT\n5 sudut pandang cerita brand (Perjalanan, Misi, Masalah Pelanggan, Di Balik Layar, Nilai Lokal) + contoh paragraf pembuka."],
-[117,"117. Ide Validasi Cepat Sebelum Bikin Produk Besar","Ide","Ide AI","Uji pasar tanpa bikin produk penuh.","# KONTEKS\nIde: [IDE]\nBudget uji: [GRATIS / MINIMAL]\nWaktu tes: [3_7_HARI]\n\n# OUTPUT\n5 cara cepat uji minat pasar nyata tanpa buat produk penuh + indikator sukses/gagal jelas."],
-[118,"118. Ide Optimasi Profil & Bio Sosmed / Portofolio","Ide","Ide AI","Bio langsung jelas + CTA.","# KONTEKS\nPlatform: [INSTAGRAM / TIKTOK / LINKEDIN / GITHUB]\nProfesi: [FOKUS]\nTarget pengunjung: [KLIEN / REKRUTER / FOLLOWER]\n\n# OUTPUT\n5 ide struktur Bio: siapa saya, manfaat buat pengunjung, bukti/karya, CTA utama."],
-[119,"119. Ide Komunitas & Event Lokal / Online","Ide","Ide AI","7 aktivitas bikin betah.","# KONTEKS\nTopik: [TOPIK]\nFormat: [ONLINE_LIVE / OFFLINE_SANTAI]\nPeserta: [10_50_ORANG]\n\n# OUTPUT\n7 ide aktivitas interaktif bikin peserta aktif ngobrol & betah ikut lagi."],
-[120,"120. Ide Peta Jalan Proyek 90 Hari (Ide ke Eksekusi)","Ide","Ide AI","3 fase: Fondasi -> Uji -> Optimasi.","# KONTEKS\nIde: [IDE]\nWaktu luang: [JAM_PER_HARI]\nResource: [ALAT_SKILL_MODAL]\n\n# OUTPUT\nUbah ide jadi 3 fase:\n- Hari 1-30: Fondasi & MVP\n- Hari 31-60: Peluncuran uji coba & perbaikan\n- Hari 61-90: Optimasi, konsistensi, pengembangan.\nSertakan milestone + checklist tiap fase."],
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true"><div class="sheet-in" id="sheetIn" tabindex="-1">
+<div class="sheet-head"><div><span class="tag t" id="sheetTag"></span><h2 id="sheetTitle">Template</h2><div class="desc" id="sheetDesc"></div></div><button type="button" class="btn-x" id="sheetClose" aria-label="Tutup form"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheet-body" id="sheetBody">
+<div class="note" id="metaNote" hidden></div>
+<div class="draft-note" id="draftNote" hidden></div>
+<div id="fields"></div>
+<div class="pv-title" id="pvTitle">Preview Prompt Final — Live</div>
+<div class="preview" id="preview" role="region" aria-labelledby="pvTitle"></div>
+</div>
+<div class="sheet-foot">
+<div class="progress"><span id="progressText">0/0 terisi</span><div class="bar" aria-hidden="true"><i id="progressBar"></i></div></div>
+<div class="confirm" id="confirmBar" role="alert" hidden><span id="cfText"></span><div><button type="button" id="cfCopy">Salin Tetap</button><button type="button" id="cfJump">Lompat ke Kolom Kosong</button></div></div>
+<div class="row"><button type="button" class="btn-copy" id="copyBtn">Copy Prompt Jadi</button><button type="button" class="btn-reset" id="resetBtn" aria-label="Reset isian template ini">Reset</button></div>
+<div class="ai-row" id="aiRow"><span>Salin &amp; buka AI:</span><a data-ai href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a data-ai href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a><a data-ai href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a></div>
+</div>
+</div></div>
+
+<div class="bottom-wrap"><nav class="bottom" id="bottomNav" aria-label="Navigasi utama">
+<button type="button" data-nav="all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</button>
+<button type="button" data-nav="Favorit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</button>
+<button type="button" data-nav="search" aria-label="Cari template"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
+<button type="button" data-nav="Image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</button>
+<button type="button" data-nav="menu" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</nav></div>
+<button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== DATA TEMPLATE: [id, judul, kategori, kompatibilitas AI, deskripsi, isi, peran, target (meta-prompt)] ===== */
+const RAW=[
+[1, "1. Template Master — Build Project / Coding", "Coding", "Claude / ChatGPT / Gemini", "Buat proyek dari nol sampai siap produksi.", "# PERAN\nBertindaklah sebagai [PERAN_AHLI, mis. Senior Full-Stack Engineer] yang fokus pada hasil siap produksi.\n\n# TUJUAN\nSaya ingin membuat [JENIS_PROYEK] bernama [NAMA_PROYEK].\n- Fungsi utama: [FUNGSI_UTAMA_1_2_KALIMAT]\n- Target pengguna: [TARGET_PENGGUNA]\n- Bahasa antarmuka: [BAHASA_UI]\n- Kondisi awal: [MULAI_DARI_NOL / LANJUT_KODE_LAMA]\n\n# TECH STACK\n- Bahasa & framework: [BAHASA_DAN_FRAMEWORK]\n- Library: [DAFTAR_LIBRARY]\n- Lingkungan: [OS_DAN_TOOLS]\n- Target deploy: [TARGET_DEPLOY]\n\n# FITUR WAJIB\n1. [FITUR_1]\n2. [FITUR_2]\n3. [FITUR_3]\n\n# ATURAN\nWajib: [ATURAN_WAJIB]\nDilarang: [LARANGAN]\n\n# OUTPUT\nTulis kode 100% lengkap tanpa // ..., cantumkan path file, mode: [BERTAHAP_1_TAHAP_PER_RESPONS / LANGSUNG_SELESAI].", "", ""],
+[2, "2. Template Debugging & Fix Error", "Coding", "Claude / ChatGPT / Gemini", "Kasih error + kode, dapat fix lengkap.", "# PERAN\nBertindaklah sebagai Senior Debugger untuk [BAHASA_ATAU_FRAMEWORK].\n\n# MASALAH\n- Lingkungan: [OS_VERSI_DAN_TOOLS]\n- Seharusnya: [PERILAKU_NORMAL]\n- Yang terjadi: [GEJALA_ERROR]\n- Sudah dicoba: [LANGKAH_YANG_SUDAH_DICOBA]\n\n# ERROR\n[TEMPEL_ERROR_LENGKAP_DI_SINI]\n\n# KODE\n[TEMPEL_KODE_DI_SINI]\n\n# OUTPUT\n1. Akar masalah max 3 kalimat.\n2. Kode perbaikan 100% lengkap.\n3. Cara verifikasi.\n4. Jangan ubah file lain.", "", ""],
+[3, "3. Template Refactoring & Optimasi Kode", "Coding", "Claude / ChatGPT / Gemini", "Rapikan tanpa ubah perilaku.", "# PERAN\nPrincipal Engineer ahli clean code [BAHASA_ATAU_FRAMEWORK].\n\n# TUJUAN\nFokus: [FOKUS_1] / [FOKUS_2] / [FOKUS_3]\n\n# KODE ASLI\n[TEMPEL_KODE_DI_SINI]\n\n# BATASAN\nPerilaku tetap 100% sama. Tambah dependency tanpa izin: [YA / TIDAK]\n\n# OUTPUT\n1. Max 5 perubahan + alasan.\n2. Kode lengkap siap pakai.\n3. Edge case yang tertangani.", "", ""],
+[4, "4. Audit & Code Review Menyeluruh", "Coding", "Claude / ChatGPT / Gemini", "Audit keamanan, performa, arsitektur.", "# PERAN\nSenior Code Reviewer & Security Auditor untuk [BAHASA_ATAU_FRAMEWORK].\n\n# KONTEKS\nJenis aplikasi: [JENIS_APLIKASI]\nFokus audit: [KEAMANAN / PERFORMA / ARSITEKTUR / BUG / SEMUA]\n\n# KODE\n[TEMPEL_KODE_ATAU_STRUKTUR_FILE]\n\n# OUTPUT\nKelompokkan: KRITIS / PENTING / SARAN. Tiap temuan: lokasi, masalah & dampak, contoh perbaikan kode.", "Senior Reviewer", ""],
+[5, "5. Tambah Fitur ke Kode Lama (Aman)", "Coding", "Claude / ChatGPT / Gemini", "Tambah fitur tanpa rusak fungsi lama.", "# PERAN\nSenior Developer untuk [BAHASA_ATAU_FRAMEWORK].\n\n# FITUR BARU\nNama: [NAMA_FITUR]\nCara kerja: [JELASKAN_ALUR_PENGGUNA]\nData: [STORAGE / STATE / API / DATABASE]\nBatasan: [BATASAN_DESAIN / PERFORMA / IZIN]\n\n# KODE LAMA\n[TEMPEL_KODE_YANG_RELEVAN]\n\n# OUTPUT\n1. Pertahankan 100% fitur lama.\n2. Kode lengkap file yang diubah.\n3. Daftar perubahan + cara uji.", "Senior Dev", ""],
+[6, "6. Arsitektur Sistem & Struktur Folder", "Coding", "Claude / ChatGPT / Gemini", "Peta arsitektur + folder modular + MVP.", "# PERAN\nSolution Architect di [DOMAIN, mis. web app / mobile / SaaS].\n\n# KEBUTUHAN\nProduk: [DESKRIPSI_SINGKAT]\nSkala: [JUMLAH_PENGGUNA / DATA]\nStack: [STACK_ATAU_BEBAS_REKOMENDASI]\nBudget: [GRATIS / LOW_BUDGET / ENTERPRISE]\n\n# OUTPUT\n1. Peta arsitektur & alur data.\n2. Struktur folder modular + fungsi tiap folder.\n3. State, error handling, keamanan.\n4. Risiko + mitigasi.\n5. Urutan MVP sampai rilis.", "Solution Architect", ""],
+[7, "7. Unit Test & Integration Test", "Coding", "Claude / ChatGPT / Gemini", "Happy path, invalid, edge case, mock.", "# PERAN\nQA Automation Engineer ahli [FRAMEWORK_TESTING, mis. Jest / Vitest / Pytest / JUnit].\n\n# TARGET\nBahasa: [BAHASA_DAN_FRAMEWORK]\nJenis: [UNIT / INTEGRATION / KEDUANYA]\n\n# KODE\n[TEMPEL_KODE_DI_SINI]\n\n# OUTPUT\n1. Skenario: happy path, invalid, edge case, mock.\n2. File tes 100% lengkap siap jalan.\n3. Perintah run + coverage.", "QA Engineer", ""],
+[8, "8. Dokumentasi Teknis & README", "Coding", "Claude / ChatGPT / Gemini", "README profesional siap tempel.", "# PERAN\nTechnical Writer senior.\n\n# DATA\nNama: [NAMA_PROYEK]\nDeskripsi: [DESKRIPSI]\nStack: [TECH_STACK]\nFitur: [DAFTAR_FITUR]\nInstall: [PERINTAH_DASAR]\nPembaca: [PEMULA / KONTRIBUTOR / TIM_INTERNAL]\n\n# OUTPUT\nBuatkan README.md: Judul + tagline, fitur, prasyarat, instalasi, env, struktur folder, penggunaan, kontribusi/lisensi. Jangan ngarang fitur.", "Technical Writer", ""],
+[9, "9. Desain UI/UX & Design System", "Coding", "Claude / ChatGPT / Gemini", "Palet HEX, tipografi, komponen.", "# PERAN\nLead UI/UX Designer & Design System Architect.\n\n# PROFIL\nProduk: [WEB / APP_MOBILE / DASHBOARD]\nBrand: [NAMA_DAN_VIBE]\nTarget: [TARGET_PENGGUNA]\nTema: [DARK / LIGHT / TOGGLE_KEDUANYA]\nWarna: [WARNA_UTAMA] / dilarang: [WARNA_LARANGAN]\n\n# OUTPUT\n1. Palet HEX lengkap + kontras.\n2. Tipografi.\n3. Spacing, radius, shadow, motion.\n4. Spesifikasi komponen inti.\n5. Kesalahan visual yang dihindari.", "Lead UI/UX", ""],
+[10, "10. Frontend Komponen / Landing Page", "Coding", "Claude / ChatGPT / Gemini", "Mobile-first, aksesibel, kode lengkap.", "# PERAN\nCreative Frontend Engineer.\n\n# SPESIFIKASI\nHalaman: [NAMA_HALAMAN_ATAU_KOMPONEN]\nStack: [HTML_CSS_JS / REACT_TAILWIND / LAINNYA]\nGaya: [MINIMALIS / BENTO_GRID / GLASSMORPHISM / EDITORIAL]\nPalet: [HEX_WARNA] | Larangan: [LARANGAN]\nSection: [DAFTAR_SECTION]\nBahasa: [BAHASA_TEKS]\n\n# OUTPUT\nMobile-first, responsif, aksesibel, transisi halus, kode 100% lengkap, meta SEO + title.", "Frontend Engineer", ""],
+[11, "11. Aplikasi Mobile (Android / Cross-Platform)", "Coding", "Claude / ChatGPT / Gemini", "Anti-crash: permission, lifecycle, null safety.", "# PERAN\nSenior Mobile Engineer untuk [KOTLIN_COMPOSE / FLUTTER / REACT_NATIVE].\n\n# SPESIFIKASI\nApp: [NAMA_DAN_FUNGSI]\nArsitektur: [SINGLE_FILE / MVVM / CLEAN_ARCH]\nOS: [VERSI_OS]\nStorage: [SHARED_PREFS / ROOM / SQLITE / API]\nIzin: [NOTIFIKASI / KAMERA / LOKASI / TIDAK_ADA]\nUI: [DARK / LIGHT / MATERIAL_3 / KUSTOM]\n\n# FITUR\n1. [FITUR_1]\n2. [FITUR_2]\n3. [FITUR_3]\n\n# OUTPUT\nKode 100% siap kompilasi + dependency / Manifest / Gradle.", "Mobile Engineer", ""],
+[12, "12. Konversi Screenshot / Desain ke Kode", "Coding", "Claude / ChatGPT / Gemini", "Screenshot jadi kode pixel-accurate.", "# PERAN\nFrontend Engineer spesialis pixel-accurate.\n\n# KONTEKS\nStack: [HTML_CSS_JS / REACT_TAILWIND / JETPACK_COMPOSE / FLUTTER]\nInteraksi: [CONTOH: hover, modal, toggle tab, dropdown]\nTeks: [GUNAKAN_PERSIS_DI_GAMBAR / GANTI_DENGAN_DUMMY_INDONESIA]\n\n# TAMBAHAN\n[CATATAN_WARNA / FONT / PERILAKU_MOBILE]\n\n# OUTPUT\n1. Analisis layout, warna, jarak, tipografi.\n2. Kode lengkap 100%, rapi di mobile.\n3. Bagian yang diasumsikan.", "Frontend Engineer", ""],
+[13, "13. Optimasi Performa, SEO & Aksesibilitas", "Coding", "Claude / ChatGPT / Gemini", "Audit bottleneck + perbaikan siap tempel.", "# PERAN\nWeb Performance & Technical SEO Specialist.\n\n# DATA\nSitus: [JENIS_DAN_KODE_HTML_ATAU_FRAMEWORK]\nMasalah: [LAMBAT / KURANG_MUNCUL_DI_GOOGLE / KONTRAS_BURUK / SKOR_LIGHTHOUSE_RENDAH]\nTarget: [MOBILE_UTAMA / DESKTOP_DAN_MOBILE]\n\n# OUTPUT\n1. Audit bottleneck.\n2. Perbaikan kode siap tempel (meta, lazy load, JSON-LD).\n3. Urut dampak terbesar.", "SEO Specialist", ""],
+[14, "14. Backend & REST API Endpoint", "Coding", "Claude / ChatGPT / Gemini", "Route + controller + validasi + curl.", "# PERAN\nSenior Backend Engineer untuk [NODE_EXPRESS / PYTHON_FASTAPI / GO / PHP_LARAVEL].\n\n# SPESIFIKASI\nTujuan: [MISAL: CRUD produk / auth JWT / upload file]\nInput: [FIELD_DAN_TIPE]\nOutput: [FORMAT_JSON]\nAuth: [PUBLIC / JWT / API_KEY / ROLE]\nDB: [POSTGRES / MYSQL / MONGODB / PRISMA / DLL]\n\n# OUTPUT\nValidasi + status code + error handling + kode lengkap + contoh curl sukses/gagal.", "Backend Engineer", ""],
+[15, "15. Skema Database & Optimasi Query SQL", "Coding", "Claude / ChatGPT / Gemini", "Skema + indeks + anti SQL injection.", "# PERAN\nSenior Database Architect untuk [POSTGRESQL / MYSQL / SQLITE / MONGODB].\n\n# KEBUTUHAN\nApp: [DESKRIPSI]\nEntitas: [CONTOH: users, orders, items]\nMasalah: [QUERY_LAMBAT / DUPLIKASI / RELASI_RUMIT]\nQuery lama: [TEMPEL_QUERY]\n\n# OUTPUT\n1. Skema lengkap + PK/FK + constraint + indeks.\n2. Query utama / optimasi anti SQL injection.\n3. Alasan indeks + bottleneck.", "DB Architect", ""],
+[16, "16. CI/CD, GitHub Actions & Deployment", "Coding", "Claude / ChatGPT / Gemini", "YAML lengkap + setup secrets.", "# PERAN\nDevOps Engineer CI/CD.\n\n# KONTEKS\nRepo: [GITHUB / GITLAB]\nStack: [CONTOH: APK Android / build Vite GitHub Pages / Docker]\nLokal: [OS_DAN_VERSI]\nTarget: [BUILD_OTOMATIS / FIX_WORKFLOW_GAGAL / DEPLOY]\n\n# FILE / LOG\n[TEMPEL_YAML_ATAU_LOG_ERROR]\n\n# OUTPUT\n1. YAML 100% lengkap + path folder.\n2. Setup secrets/permissions.\n3. Versi actions & runtime stabil.", "DevOps", ""],
+[17, "17. Perintah Terminal, CLI & Shell Script", "Coding", "Claude / ChatGPT / Gemini", "Skrip aman + dry run.", "# PERAN\nLinux / Shell Scripting Specialist.\n\n# TUJUAN\nTugas: [CONTOH: batch rename, potong video ffmpeg, backup folder, git sync]\nTerminal: [LINUX / TERMUX_ANDROID / MACOS / POWERSHELL_WINDOWS]\nPath: [PATH_FOLDER]\nBatasan: [TANPA_ROOT / HEMAT_PENYIMPANAN / JANGAN_HAPUS_FILE_ASLI]\n\n# OUTPUT\nPerintah siap salin aman (handle spasi) + paket yang perlu diinstal + flag penting + dry run.", "Linux Specialist", ""],
+[18, "18. Bot Otomatisasi & Webhook", "Coding", "Claude / ChatGPT / Gemini", "Bot lengkap anti-crash, anti-spam.", "# PERAN\nAutomation Engineer untuk [WHATSAPP / TELEGRAM / DISCORD / GOOGLE_SHEETS].\n\n# SPESIFIKASI\nPlatform: [NODE_JS / PYTHON / APPS_SCRIPT]\nTrigger: [CONTOH: /catat, pesan masuk, jadwal harian]\nAlur: [INPUT -> PROSES -> OUTPUT]\nStorage: [JSON_LOKAL / SQLITE / SHEETS / SUPABASE]\nHosting: [TERMUX / VPS_KECIL / SERVERLESS]\n\n# OUTPUT\nKode bot lengkap anti-crash + setup token via .env + cara jalan stabil.", "Automation", ""],
+[19, "19. Prompt AI Image Generation", "Image", "ChatGPT / Gemini / Claude", "3 variasi Inggris + terjemahan gaya.", "# PERAN\nCreative Director & Prompt Engineer [MIDJOURNEY / FLUX / IMAGEN / DALL-E / LAINNYA].\n\n# KONSEP\nSubjek: [OBJEK / KARAKTER / PRODUK]\nPose: [DESKRIPSI]\nLatar: [DESKRIPSI]\nGaya: [FOTOREALISTIK / ILUSTRASI / 3D / MINIMALIS / EDITORIAL]\nLighting: [GOLDEN_HOUR / STUDIO / NEON / MOODY]\nRasio: [1:1 / 16:9 / 9:16] untuk [POSTER / THUMBNAIL / KATALOG / WALLPAPER]\nHindari: [TEKS_CACAT / WATERMARK / OBJEK_TERTENTU]\n\n# OUTPUT\n3 variasi prompt Inggris (subjek, komposisi, kamera, lighting, warna, mood, negative prompt) + terjemahan gaya.", "", "Midjourney / Flux"],
+[20, "20. Prompt AI Video Generation", "Video", "ChatGPT / Gemini / Claude", "Prompt per klip + transisi.", "# PERAN\nFilm Director & AI Video Prompt Specialist ([VEO / SORA / KLING / RUNWAY / FLOW]).\n\n# KONSEP\nCerita: [APA_YANG_TERJADI]\nKarakter: [CIRI_FISIK / PAKAIAN / WARNA]\nDurasi: [CONTOH: 5-10 DETIK, 16:9 / 9:16]\nGaya: [SINEMATIK / DOKUMENTER / ANIME / IKLAN_PRODUK]\nAudio: [DESKRIPSI_SUARA]\n\n# OUTPUT\nPrompt per klip Inggris: shot size, kamera, aksi, lighting, kontinuitas, atmosfer + transisi.", "", "Veo / Sora"],
+[21, "21. Skrip Video, Cerita & Dialog", "Bisnis", "Claude / ChatGPT / Gemini", "Logline + naskah + hook 3 detik.", "# PERAN\nScreenwriter & Storytelling Director.\n\n# BRIEF\nFormat: [FILM_PENDEK / REELS_TIKTOK / YOUTUBE / CERPEN]\nGenre: [ACTION / DRAMA / THRILLER / KOMEDI / INSPIRATIF]\nDurasi: [DURASI_ATAU_JUMLAH_KATA]\nPremis: [DESKRIPSI]\nKarakter: [NAMA_DAN_SIFAT]\nEnding: [HAPPY / TWIST / MENGGANTUNG / PENUH_MAKNA]\n\n# OUTPUT\n1. Logline 1 kalimat.\n2. Naskah per adegan: Visual, Dialog, Kamera, SFX.\n3. Hook 3 detik pertama.", "Screenwriter", ""],
+[22, "22. Copywriting, Caption & Konten Promosi", "Bisnis", "Claude / ChatGPT / Gemini", "3 variasi tanpa klise.", "# PERAN\nDirect-Response Copywriter.\n\n# DETAIL\nProduk: [NAMA_DAN_PENAWARAN]\nAudiens: [SIAPA_DAN_MASALAH_UTAMANYA]\nUSP: [KEUNGGULAN_1_3]\nPlatform: [INSTAGRAM / TIKTOK / WHATSAPP / LANDING_PAGE / EMAIL]\nGaya: [SANTAI / ELEGAN / TEGAS / RAMAH]\nCTA: [CONTOH: Chat WA / Daftar sekarang / Klik link]\n\n# OUTPUT\n3 variasi: Masalah-Solusi, Cerita/Emosional, Singkat. Tanpa klise / janji palsu.", "Copywriter", ""],
+[23, "23. Tutor Belajar Materi Baru", "Belajar", "Claude / ChatGPT / Gemini", "Roadmap + Sesi 1 + latihan mini.", "# PERAN\nMentor pribadi sabar & terstruktur.\n\n# PROFIL\nTopik: [TOPIK]\nLevel: [NOL / PEMULA / MENENGAH]\nWaktu: [CONTOH: 45 MENIT] per hari\nTarget: [CONTOH: 30 hari bisa buat proyek X]\nGaya: [CONTOH_KASUS / LATIHAN_LANGSUNG / TEORI_SINGKAT]\n\n# OUTPUT\n1. Roadmap bertahap.\n2. Sesi 1 hari ini: ringkas + contoh + latihan mini.\n3. Stop tunggu jawaban sebelum lanjut.", "Mentor AI", ""],
+[24, "24. Bedah Konsep Rumit Jadi Sederhana", "Belajar", "Claude / ChatGPT / Gemini", "2 kalimat + analogi + cara kerja.", "# PERAN\nPengajar ahli penyederhana konsep.\n\n# KONSEP\nKonsep: [TOPIK_ATAU_ISTILAH]\nLatar: [MISAL: siswa SMK / non-teknis / developer pemula]\nBingung: [BAGIAN_YANG_PALING_MEMBINGUNGKAN]\n\n# OUTPUT\n1. 2 kalimat tanpa jargon.\n2. 1 analogi + batasnya.\n3. Cara kerja 3-5 langkah.\n4. Contoh nyata + miskonsepsi.", "Pengajar AI", ""],
+[25, "25. Analisis Data, Strategi & Keputusan", "Belajar", "Claude / ChatGPT / Gemini", "Perbandingan + rekomendasi tegas.", "# PERAN\nStrategic Analyst objektif & berbasis bukti.\n\n# SITUASI\nKeputusan: [DESKRIPSI]\nOpsi: [OPSI_A / OPSI_B / OPSI_C]\nData: [TEMPEL_DATA_ATAU_ANGKA]\nKriteria: [BIAYA / WAKTU / RISIKO / HASIL_JANGKA_PANJANG]\n\n# OUTPUT\n1. Perbandingan tiap opsi.\n2. Evaluasi berdasarkan kriteria.\n3. Rekomendasi tegas + alasan.\n4. Asumsi belum pasti + 1 langkah uji kecil.", "Analyst AI", ""],
+[26, "26. Riset Perbandingan & Rekomendasi Objektif", "Belajar", "Claude / ChatGPT / Gemini", "Tabel + pilihan terbaik.", "# PERAN\nIndependent Research Analyst tanpa bias.\n\n# RISET\nKategori: [TOOLS / LIBRARY / PRODUK / METODE]\nKandidat: [A, B, C / CARIKAN_3_TERBAIK]\nKebutuhan: [KEBUTUHAN_DAN_BUDGET]\nSyarat: [SYARAT_DAN_PANTANGAN]\n\n# OUTPUT\n1. Tabel perbandingan padat.\n2. Pilihan terbaik untuk skenario saya.\n3. Pisah fakta vs verifikasi ulang.", "Research AI", ""],
+[27, "27. Rencana Kerja, Jadwal & Target Realistis", "Produktivitas", "Claude / ChatGPT / Gemini", "Milestone + rutinitas + darurat.", "# PERAN\nPerformance Coach & Project Planner.\n\n# TARGET\nTujuan: [TARGET_SPESIFIK_DAN_ANGKA]\nDeadline: [DEADLINE / DURASI]\nWaktu: [JAM_PER_HARI / HARI_TERSEDIA]\nHambatan: [HAMBATAN]\nAwal: [POSISI_SEKARANG]\n\n# OUTPUT\n1. Milestone mingguan realistis.\n2. Rutinitas harian/mingguan.\n3. Indikator evaluasi + rencana darurat.", "Planner AI", ""],
+[28, "28. Menulis / Merapikan Pesan & Email Profesional", "Produktivitas", "Claude / ChatGPT / Gemini", "2 versi: standar + ringkas.", "# PERAN\nEditor Komunikasi Profesional.\n\n# KONTEKS\nJenis: [EMAIL / CHAT_WA / SURAT_RESMI / DM]\nPenerima: [GURU / KLIEN / ATASAN / REKAN / TEMAN]\nTujuan: [MENGAJUKAN / MENOLAK / MENAGIH / KLARIFIKASI / TERIMA_KASIH]\nPoin: [POIN_1, POIN_2]\nNada: [SOPAN_FORMAL / RAMAH_PROFESIONAL / TEGAS_TANPA_KASAR]\nDraf: [TEMPEL_DRAF]\n\n# OUTPUT\n2 versi siap kirim: standar + ringkas. Tanpa bertele-tele.", "Editor AI", ""],
+[29, "29. Brainstorming Ide Kreatif & Inovatif", "Produktivitas", "Claude / ChatGPT / Gemini", "10 ide: Praktis / Beda / Eksperimental.", "# PERAN\nCreative Strategist & Product Thinker.\n\n# TOPIK\nArea: [CONTOH: ide fitur app / konten / bisnis kecil / proyek portofolio]\nAudiens: [TARGET]\nResource: [MODAL / SKILL / WAKTU]\nJangan ulang: [IDE_BIASA]\n\n# OUTPUT\n[ JUMLAH, mis. 10 ] ide: Praktis / Diferensiasi / Eksperimental. Tiap ide 2 kalimat: konsep + alasan menarik.", "Creative AI", ""],
+[30, "30. Prompt Engineer (Upgrade & Evaluasi Prompt)", "Produktivitas", "Claude / ChatGPT / Gemini", "3 kelemahan + upgrade + tips.", "# PERAN\nSenior Prompt Engineer (Gemini, ChatGPT, Claude, DeepSeek).\n\n# TUGAS\nPerbaiki prompt kasar jadi paling efektif & anti-halusinasi.\n\n# KASAR\n[TEMPEL_IDE_ATAU_PROMPT_KASAR]\n\n# TARGET\nAI: [SEMUA_AI / GEMINI / CHATGPT / CLAUDE / MODEL_CODING]\nHasil ideal: [OUTPUT_IDEAL]\nMasalah lama: [TERPOTONG / NGAWUR / TERLALU_UMUM]\n\n# OUTPUT\n1. 3 kelemahan utama.\n2. 1 versi upgrade siap salin.\n3. 1 tips konsistensi.", "Prompt Engineer", ""],
+[31, "31. Fotografi Produk Komersial / Studio", "Image", "ChatGPT / Gemini / Claude", "Produk studio fotorealistik + negative prompt.", "# PERAN\nCommercial Product Photographer & AI Prompt Engineer.\n\n# KONSEP\nProduk: [NAMA_PRODUK_DAN_MATERIAL]\nProperti: [ELEMEN_DEKORASI, mis. percikan air / daun / batu alam]\nLatar: [WARNA_ATAU_PERMUKAAN_STUDIO]\nLighting: [SOFTBOX / DRAMATIC_RIM_LIGHT / NATURAL_SUNLIGHT]\nWarna: [PALET_WARNA]\nRasio: [1:1 / 4:5 / 16:9]\n\n# OUTPUT\n3 variasi prompt Inggris fotorealistik (lensa makro/85mm, komposisi, lighting, tekstur, DOF) + negative prompt (tanpa teks acak/watermark).", "", "Midjourney / Flux"],
+[32, "32. Potret Manusia Fotorealistik", "Image", "ChatGPT / Gemini / Claude", "Kulit alami, mata tajam, bokeh realistis.", "# KONSEP\nSubjek: [USIA, GENDER, EKSPRESI, CIRI_FISIK]\nPakaian: [DETAIL_PAKAIAN]\nPose: [CLOSE_UP / MEDIUM_SHOT, eye-level / low-angle]\nLokasi: [INDOOR / OUTDOOR_SPESIFIK]\nLighting: [GOLDEN_HOUR / WINDOW_LIGHT / STUDIO_REMBRANDT]\nKarakter: [CANDID / EDITORIAL / FILM_35MM]\nRasio: [2:3 / 4:5 / 16:9]\n\n# OUTPUT\nPrompt Inggris detail: tekstur kulit alami, mata tajam, bokeh realistis, tone natural (hindari plastik/AI berlebihan).", "", "Midjourney / Flux"],
+[33, "33. Poster / Thumbnail YouTube & Sosmed", "Image", "ChatGPT / Gemini / Claude", "Kontras tinggi + copy space bersih.", "# KONSEP\nTopik: [TOPIK_KONTEN]\nFokus: [OBJEK / EKSPRESI_KARAKTER]\nEmosi: [MENEGANGKAN / SERU / MEWAH / INFORMATIF]\nCopy space: [KIRI / KANAN / ATAS]\nPalet: [WARNA_UTAMA_DAN_AKSEN]\nRasio: [16:9 / 9:16]\n\n# OUTPUT\nPrompt Inggris background tajam, kontras tinggi, komposisi dinamis, area bersih untuk judul.", "", "Midjourney / Ideogram"],
+[34, "34. Logo Minimalis & Identitas Brand", "Image", "ChatGPT / Gemini / Claude", "Flat vector, geometris bersih.", "# KONSEP\nBrand: [NAMA_BRAND]\nBidang: [BIDANG_USAHA]\nKesan: [MODERN / ELEGAN / RAMAH / TEKNOLOGI]\nSimbol: [SIMBOL_YANG_DIINGINKAN]\nWarna: [HEX_ATAU_NAMA_WARNA]\nLatar: [PUTIH_BERSIH / HITAM_SOLID]\n\n# OUTPUT\n3 prompt Inggris flat vector logo, geometris bersih, mudah diskalakan, tanpa 3D rumit.", "", "Ideogram / Midjourney"],
+[35, "35. Ilustrasi Karakter / Maskot", "Image", "ChatGPT / Gemini / Claude", "Karakter konsisten di gambar berikutnya.", "# KONSEP\nKarakter: [MISAL: kucing barista / robot asisten / pahlawan muda]\nGaya: [FLAT_VECTOR / ANIME / CARTOON_3D / WATERCOLOR]\nPose: [POSE_DAN_EKSPRESI]\nPalet: [WARNA]\nLatar: [LATAR_POLOS / LINGKUNGAN_CERITA]\n\n# OUTPUT\nPrompt Inggris: proporsi, lineart, warna, lighting, rendering agar mudah dikonsistenkan.", "", "Midjourney / Flux"],
+[36, "36. Desain Karakter Turnaround Sheet", "Image", "ChatGPT / Gemini / Claude", "Front, Side, Back view konsisten.", "# KONSEP\nDeskripsi tetap: [DETAIL_LENGKAP_WAJAH, RAMBUT, BAJU, SEPATU, WARNA]\nGaya: [ANIME / 3D_PIXAR / REALISTIC_CONCEPT_ART]\nSudut: [FRONT, SIDE, BACK VIEW]\nLatar: [ABU_ABU_NETRAL / PUTIH_BERSIH]\n\n# OUTPUT\nPrompt Inggris character reference sheet, proporsi konsisten.", "", "Midjourney / Flux"],
+[37, "37. Mockup UI / Aplikasi / Website", "Image", "ChatGPT / Gemini / Claude", "Mockup bersih, hierarki jelas.", "# KONSEP\nProduk: [NAMA_APP / WEBSITE]\nLayar: [HOME / DETAIL / DASHBOARD]\nPerangkat: [HP / LAPTOP / TABLET]\nGaya: [MINIMALIS / GLASSMORPHISM / DARK]\nWarna: [PALET_WARNA]\n\n# OUTPUT\nPrompt Inggris mockup UI realistis, spacing rapi, teks dummy rapi, shadow lembut.", "", "Midjourney / Flux"],
+[38, "38. Fotografi Makanan & Minuman", "Image", "ChatGPT / Gemini / Claude", "Food porn, uap, tekstur nyata.", "# KONSEP\nMakanan: [NAMA_MAKANAN / MINUMAN]\nPenyajian: [PIRING / GELAS / MEJA]\nLatar: [KAYU / MARBLE / KAFE]\nLighting: [WINDOW_LIGHT / WARM / STUDIO]\nGaya: [FOOD_PORN / EDITORIAL / HOMEMADE]\n\n# OUTPUT\nPrompt Inggris fotorealistik: tekstur, uap, detail, warna menggugah selera.", "", "Midjourney / Flux"],
+[39, "39. Arsitektur & Eksterior Bangunan", "Image", "ChatGPT / Gemini / Claude", "Garis stabil, pantulan kaca realistis.", "# KONSEP\nBangunan: [DESKRIPSI_BANGUNAN]\nSudut: [LOW_ANGLE / DRONE / EYE_LEVEL]\nWaktu: [PAGI / SENJA / MALAM]\nCuaca: [CERAH / HUJAN / BERKABUT]\nGaya: [FOTOGRAFI_ARSITEKTUR / 3D_RENDER]\n\n# OUTPUT\nPrompt Inggris showcase arsitektur profesional, garis stabil, material nyata.", "", "Midjourney / Flux"],
+[40, "40. Desain Interior Ruangan", "Image", "ChatGPT / Gemini / Claude", "Ruang terasa luas & nyaman.", "# KONSEP\nRuangan: [KAMAR / RUANG_TAMU / KAFE / KANTOR]\nGaya: [SCANDINAVIAN / JAPANDI / INDUSTRIAL / MEWAH]\nWarna: [PALET_WARNA]\nFurnitur: [DAFTAR_FURNITUR]\nLighting: [ALAMI / LAMPU_HANGAT]\n\n# OUTPUT\nPrompt Inggris interior fotorealistik, proporsi benar, material nyata.", "", "Midjourney / Flux"],
+[41, "41. Wallpaper Estetik Desktop / HP", "Image", "ChatGPT / Gemini / Claude", "Calm, bersih, gak rame.", "# KONSEP\nTema: [ALAM / ABSTRAK / MINIMAL / KOTA]\nWarna: [PALET_WARNA]\nMood: [CALM / ENERGIK / MEWAH / DREAMY]\nRasio: [16:9 DESKTOP / 9:16 HP]\n\n# OUTPUT\nPrompt Inggris wallpaper estetik, komposisi bersih, area kosong untuk ikon.", "", "Midjourney / Flux"],
+[42, "42. Pemandangan Alam Sinematik", "Image", "ChatGPT / Gemini / Claude", "Landscape dramatis, atmosfer kuat.", "# KONSEP\nLokasi: [GUNUNG / PANTAI / HUTAN / DANAU]\nWaktu: [GOLDEN_HOUR / BLUE_HOUR / KABUT]\nCuaca: [CERAH / HUJAN / SALJU]\nMood: [EPIC / CALM / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris landscape sinematik, depth, atmosfer, detail alam nyata.", "", "Midjourney / Flux"],
+[43, "43. Cyberpunk / Sci-Fi / Kota Futuristik", "Image", "ChatGPT / Gemini / Claude", "Neon, hujan, refleksi jalan.", "# KONSEP\nKota: [NAMA_KOTA / KOTA_FIKSI]\nWaktu: [MALAM_HUJAN / SENJA_NEON]\nSubjek: [KARAKTER / KENDARAAN / BANGUNAN]\nWarna neon: [CYAN / MAGENTA / KUNING]\n\n# OUTPUT\nPrompt Inggris cyberpunk: neon, refleksi basah, kabut, detail futuristik.", "", "Midjourney / Flux"],
+[44, "44. Fantasi Epik / Concept Art", "Image", "ChatGPT / Gemini / Claude", "Dunia epik, skala besar.", "# KONSEP\nDunia: [KERAJAAN / HUTAN_AJAIB / ISTANA_LANGIT]\nKarakter: [PENYIHIR / KESATRIA / NAGA]\nMood: [EPIC / GELAP / MAGIS]\nGaya: [CONCEPT_ART / PAINTING / 3D]\n\n# OUTPUT\nPrompt Inggris fantasi epik, komposisi dramatis, lighting magis.", "", "Midjourney / Flux"],
+[45, "45. Ilustrasi Buku Anak / Storytelling", "Image", "ChatGPT / Gemini / Claude", "Hangat, ramah anak.", "# KONSEP\nCerita: [RINGKASAN_CERITA]\nKarakter: [ANAK / HEWAN / MAKHLUK_LUCU]\nGaya: [WATERCOLOR / FLAT / STORYBOOK]\nWarna: [PASTEL / CERAH]\n\n# OUTPUT\nPrompt Inggris ilustrasi buku anak, ekspresi hangat, aman untuk anak.", "", "Midjourney / Flux"],
+[46, "46. Stiker / Die-Cut Vector Art", "Image", "ChatGPT / Gemini / Claude", "Stiker tebal putih, gampang dipotong.", "# KONSEP\nObjek: [KARAKTER / BENDA / TEKS]\nGaya: [CUTE / RETRO / MINIMAL]\nWarna: [PALET_WARNA]\nTeks di stiker: [TEKS_SINGKAT / TANPA_TEKS]\n\n# OUTPUT\nPrompt Inggris die-cut sticker, outline putih tebal, latar transparan/putih, vector bersih.", "", "Ideogram / Flux"],
+[47, "47. Kaos / Merchandise / Streetwear Graphic", "Image", "ChatGPT / Gemini / Claude", "Desain kaos siap sablon.", "# KONSEP\nDesain: [TEKS / GRAFIS / KARAKTER]\nTema: [KOTA_ASAL / MUSIK / GAMING / STREET]\nWarna kaos: [HITAM / PUTIH / NAVY]\nGaya: [BOLD / VINTAGE / MINIMAL]\n\n# OUTPUT\nPrompt Inggris mockup kaos + desain grafis tajam, penempatan tengah, warna sablon jelas.", "", "Midjourney / Flux"],
+[48, "48. Packaging / Kemasan Produk", "Image", "ChatGPT / Gemini / Claude", "Kemasan premium, mudah dibaca.", "# KONSEP\nProduk: [NAMA_PRODUK]\nKemasan: [BOTOL / BOX / POUCH / KALENG]\nBrand: [NAMA_BRAND]\nWarna: [PALET_WARNA]\nGaya: [MINIMAL / MEWAH / PLAYFUL]\n\n# OUTPUT\nPrompt Inggris packaging mockup, tipografi rapi, material nyata, studio light.", "", "Midjourney / Flux"],
+[49, "49. Fashion Editorial / Lookbook", "Image", "ChatGPT / Gemini / Claude", "Editorial majalah, pose tegas.", "# KONSEP\nModel: [GENDER / USIA / GAYA]\nOutfit: [DETAIL_PAKAIAN]\nLokasi: [STUDIO / JALAN / KAFE]\nMood: [ELEGAN / STREET / MEWAH]\n\n# OUTPUT\nPrompt Inggris fashion editorial, pose, lighting studio, warna kulit natural.", "", "Midjourney / Flux"],
+[50, "50. Foto Makro / Detail Tekstur Ekstrem", "Image", "ChatGPT / Gemini / Claude", "Detail super tajam.", "# KONSEP\nObjek: [BUNGA / SERANGGA / TEKSTUR_KULIT / PRODUK]\nLensa: [MAKRO_100MM / CLOSE_UP]\nLatar: [BOKEH / GELAP / ALAM]\nLighting: [RING_LIGHT / ALAMI]\n\n# OUTPUT\nPrompt Inggris makro fotorealistik, detail ekstrem, DOF dangkal.", "", "Midjourney / Flux"],
+[51, "51. Isometric 3D / Miniatur Diorama", "Image", "ChatGPT / Gemini / Claude", "Miniatur lucu, isometric.", "# KONSEP\nAdegan: [KAFE / KAMAR / KOTA_KECIL]\nGaya: [ISOMETRIC_3D / CLAY / LOW_POLY]\nWarna: [PASTEL / CERAH]\nDetail: [DAFTAR_OBJEK_MINI]\n\n# OUTPUT\nPrompt Inggris isometric diorama, sudut 45 derajat, lighting lembut.", "", "Midjourney / Flux"],
+[52, "52. Seni Kertas / Paper Cut Craft Layered", "Image", "ChatGPT / Gemini / Claude", "Layer kertas berlapis.", "# KONSEP\nTema: [ALAM / HEWAN / KOTA]\nWarna kertas: [PALET_WARNA]\nLayer: [JUMLAH_LAYER]\nGaya: [PAPER_CUT / KIRIGAMI]\n\n# OUTPUT\nPrompt Inggris paper cut layered, bayangan antar layer, tekstur kertas nyata.", "", "Midjourney / Flux"],
+[53, "53. Anime Scene / Key Visual", "Image", "ChatGPT / Gemini / Claude", "Key visual anime, warna hidup.", "# KONSEP\nKarakter: [NAMA / USIA / PAKAIAN]\nAdegan: [SEKOLAH / KOTA / ALAM]\nMood: [CERIA / SEDIH / EPIC]\nGaya: [ANIME_MODERN / GHIBLI / SHONEN]\n\n# OUTPUT\nPrompt Inggris anime key visual, lineart bersih, warna hidup, komposisi sinematik.", "", "Midjourney / Flux"],
+[54, "54. Foto Vintage / Analog Film 90an", "Image", "ChatGPT / Gemini / Claude", "Grain film, warna pudar.", "# KONSEP\nSubjek: [ORANG / TEMPAT / BENDA]\nEra: [80AN / 90AN / 2000AN]\nKamera: [FILM_35MM / DISPOSABLE]\nMood: [NOSTALGIA / CANDID]\n\n# OUTPUT\nPrompt Inggris analog film, grain, flash langsung, warna pudar natural.", "", "Midjourney / Flux"],
+[55, "55. Infografis / Ilustrasi Edukasi Bersih", "Image", "ChatGPT / Gemini / Claude", "Infografis mudah dibaca.", "# KONSEP\nTopik: [TOPIK_EDUKASI]\nData: [ANGKA / FAKTA_UTAMA]\nAudiens: [ANAK / UMUM / PROFESIONAL]\nGaya: [FLAT / MINIMAL / COLORFUL]\n\n# OUTPUT\nPrompt Inggris infografis bersih, hierarki jelas, ikon konsisten, teks rapi.", "", "Ideogram / Flux"],
+[56, "56. Otomotif / Foto Kendaraan Sinematik", "Image", "ChatGPT / Gemini / Claude", "Mobil garang, refleksi jalan.", "# KONSEP\nKendaraan: [MOBIL / MOTOR / JENIS]\nWarna: [WARNA_KENDARAAN]\nLokasi: [JALAN / STUDIO / GUNUNG]\nWaktu: [MALAM / SENJA / SIANG]\n\n# OUTPUT\nPrompt Inggris otomotif sinematik, refleksi, motion blur halus, detail bodi.", "", "Midjourney / Flux"],
+[57, "57. Flat Lay / Top-Down Aesthetic", "Image", "ChatGPT / Gemini / Claude", "Flat lay rapi, top-down.", "# KONSEP\nObjek: [DAFTAR_BENDA]\nAlas: [MEJA_KAYU / KAIN / MARBLE]\nWarna: [PALET_WARNA]\nGaya: [MINIMAL / COZY / PRODUCTIVE]\n\n# OUTPUT\nPrompt Inggris flat lay top-down 90 derajat, komposisi rapi, bayangan lembut.", "", "Midjourney / Flux"],
+[58, "58. Eksperimen Seni Abstrak & Tekstur", "Image", "ChatGPT / Gemini / Claude", "Abstrak, tekstur kuat.", "# KONSEP\nMedium: [CAT_AIR / TINTA / 3D_FLUID]\nWarna: [PALET_WARNA]\nMood: [CHAOS / CALM / ENERGIK]\nTekstur: [KASAR / HALUS / MENGALIR]\n\n# OUTPUT\nPrompt Inggris seni abstrak, tekstur nyata, komposisi berani.", "", "Midjourney / Flux"],
+[59, "59. Rekonstruksi Suasana Sejarah / Dokumenter", "Image", "ChatGPT / Gemini / Claude", "Autentik, tanpa elemen modern.", "# KONSEP\nEra: [MISAL: 1920-an / 1970-an / KERAJAAN_KUNO]\nLokasi: [PASAR / PELABUHAN / JALAN_KOTA]\nProperti zaman: [DESKRIPSI_AKURAT]\nGaya: [HITAM_PUTIH_KLASIK / SEPIA / FILM_WARNA_KUNO]\n\n# OUTPUT\nPrompt Inggris historical documentary, atmosfer autentik, properti sesuai era, tanpa elemen modern.", "", "Midjourney / Flux"],
+[60, "60. Prompt Variasi & Konsistensi Gaya (Series)", "Image", "ChatGPT / Gemini / Claude", "Style Lock identik di semua variasi.", "# PERAN\nArt Director seri gambar seragam.\n\n# KONSEP\nTema seri: [MISAL: 4 musim / 5 varian produk / 4 adegan cerita]\nStyle Lock: [GAYA, PALET, LIGHTING, LENSA]\nVariasi: [LIST_VARIASI_1_SAMPAI_N]\n\n# OUTPUT\nPrompt Inggris tiap variasi, blok Style Lock identik agar satu seri pemotretan.", "", "Midjourney / Flux"],
+[61, "61. Adegan Sinematik Film (General Cinematic)", "Video", "ChatGPT / Gemini / Claude", "Shot size + kamera halus + lingkungan hidup.", "# PERAN\nFilm Director & AI Video Prompt Specialist ([VEO / SORA / KLING / RUNWAY]).\n\n# KONSEP\nCerita: [APA_YANG_TERJADI]\nSubjek: [CIRI_FISIK_DAN_PAKAIAN]\nLokasi & waktu: [LOKASI_DAN_WAKTU]\nDurasi & rasio: [5_10_DETIK | 16:9 / 9:16]\nMood: [DRAMATIS / HANGAT / DINGIN / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris: shot size, kamera halus, aksi spesifik, gerakan lingkungan (angin/uap/debu), lighting konsisten.", "", "Veo / Sora / Kling"],
+[62, "62. Iklan Produk Komersial (B-Roll Produk)", "Video", "ChatGPT / Gemini / Claude", "B-Roll premium, makro, slow motion.", "# KONSEP\nProduk: [NAMA_PRODUK]\nAdegan: [TUANG / PUTAR / BUKA / PAKAI]\nLatar: [STUDIO / DAPUR / ALAM]\nKamera: [MAKRO / ORBIT / DOLLY]\nDurasi: [5_10_DETIK]\nMood: [PREMIUM / FRESH / MEWAH]\n\n# OUTPUT\nPrompt Inggris B-Roll iklan, detail produk tajam, gerakan halus, lighting studio.", "", "Veo / Runway"],
+[63, "63. Transisi Lokasi / Scene Match Cut", "Video", "ChatGPT / Gemini / Claude", "Match cut mulus antar lokasi.", "# KONSEP\nAdegan A: [LOKASI_A + AKSI]\nAdegan B: [LOKASI_B + AKSI]\nElemen penyambung: [GERAKAN / OBJEK / WARNA_SAMA]\nDurasi: [JUMLAH_DETIK]\n\n# OUTPUT\nPrompt Inggris match cut, gerakan & framing sama, transisi tak terasa.", "", "Veo / Sora"],
+[64, "64. Establishing Shot Drone / Aerial", "Video", "ChatGPT / Gemini / Claude", "Drone megah, establishing shot.", "# KONSEP\nLokasi: [KOTA / PANTAI / GUNUNG / DESA]\nWaktu: [PAGI / SENJA / MALAM]\nGerakan drone: [NAIK / MAJU / ORBIT]\nMood: [EPIC / CALM / MEGAH]\n\n# OUTPUT\nPrompt Inggris drone aerial, gerakan stabil, skala besar, lighting natural.", "", "Sora / Kling"],
+[65, "65. Aksi & Kejar-Kejaran Dinamis", "Video", "ChatGPT / Gemini / Claude", "Aksi cepat tapi tetap jelas.", "# KONSEP\nAksi: [LARI / KEJAR / LOMPAT / BALAP]\nSubjek: [KARAKTER / KENDARAAN]\nLokasi: [JALAN / GANG / HUTAN]\nKamera: [FOLLOW / HANDHELD / DRONE]\n\n# OUTPUT\nPrompt Inggris aksi dinamis, gerakan jelas, tidak terlalu cepat, stabil.", "", "Veo / Kling"],
+[66, "66. Talking Head / Presenter AI (Dialog)", "Video", "ChatGPT / Gemini / Claude", "Presenter ngomong natural, lip-sync rapi.", "# KONSEP\nPresenter: [USIA / GENDER / PAKAIAN]\nTopik: [TOPIK_YANG_DIBAHAS]\nDialog: [TEKS_DIALOG]\nLatar: [STUDIO / KANTOR / KAFE]\nGaya: [FORMAL / SANTAI / ENERGIK]\n\n# OUTPUT\nPrompt Inggris talking head, ekspresi natural, gerakan tangan wajar, audio jelas.", "", "Veo / Sora"],
+[67, "67. Timelapse Perubahan Waktu / Cuaca", "Video", "ChatGPT / Gemini / Claude", "Timelapse halus, cahaya bergeser.", "# KONSEP\nLokasi: [KOTA / LANGIT / BANGUNAN / ALAM]\nPerubahan: [SIANG_KE_MALAM / CERAH_KE_HUJAN / MUSIM]\nDurasi: [JUMLAH_DETIK]\nKamera: [STATIC / SLOW_ZOOM]\n\n# OUTPUT\nPrompt Inggris timelapse, transisi cahaya halus, gerakan awan natural.", "", "Sora / Kling"],
+[68, "68. Slow Motion Dramatis", "Video", "ChatGPT / Gemini / Claude", "Slow motion emosional.", "# KONSEP\nMomen: [AIR_TUMPAH / RAMBUT_TERTIUP / LOMPAT]\nSubjek: [KARAKTER / OBJEK]\nKecepatan: [0.25X / 0.5X]\nMood: [DRAMATIS / ROMANTIS / EPIC]\n\n# OUTPUT\nPrompt Inggris slow motion, detail gerakan halus, lighting dramatis.", "", "Veo / Sora"],
+[69, "69. Video Makanan / Kuliner Menggugah Selera", "Video", "ChatGPT / Gemini / Claude", "Makanan keliatan enak banget.", "# KONSEP\nMakanan: [NAMA_MAKANAN]\nAdegan: [POTONG / TUANG_SAUS / UAP_NAIK]\nLatar: [DAPUR / RESTO / MEJA]\nKamera: [MAKRO / TOP_DOWN / DOLLY]\n\n# OUTPUT\nPrompt Inggris kuliner, tekstur, uap, warna menggugah selera.", "", "Veo / Runway"],
+[70, "70. Animasi 2D / Anime Scene", "Video", "ChatGPT / Gemini / Claude", "Anime bergerak halus.", "# KONSEP\nKarakter: [NAMA / PAKAIAN / EKSPRESI]\nAdegan: [JALAN / NGOBROL / AKSI]\nGaya: [ANIME_MODERN / GHIBLI / CHIBI]\nLatar: [SEKOLAH / KOTA / ALAM]\n\n# OUTPUT\nPrompt Inggris animasi 2D, gerakan halus, ekspresi hidup, warna anime.", "", "Kling / Runway"],
+[71, "71. Animasi 3D Karakter Lucu / Pixar Style", "Video", "ChatGPT / Gemini / Claude", "Karakter 3D lucu, ekspresif.", "# KONSEP\nKarakter: [HEWAN / ROBOT / ANAK]\nSifat: [LUCU / PEMALU / JAHIL]\nAdegan: [MAIN / JATUH / TERTAWA]\nGaya: [PIXAR / 3D_CLAY]\n\n# OUTPUT\nPrompt Inggris 3D lucu, gerakan kartun natural, mata ekspresif.", "", "Kling / Sora"],
+[72, "72. Video Loop Estetik (Lo-fi / Ambient)", "Video", "ChatGPT / Gemini / Claude", "Loop mulus, ambient tenang.", "# KONSEP\nAdegan: [HUJAN_DI_JENDELA / KAFE / LAUT / API_UNGGUN]\nMood: [CALM / LO-FI / NOSTALGIA]\nDurasi loop: [JUMLAH_DETIK]\n\n# OUTPUT\nPrompt Inggris loop seamless, gerakan berulang halus, atmosfer tenang.", "", "Runway / Pika"],
+[73, "73. Video Fashion / Lookbook Bergerak", "Video", "ChatGPT / Gemini / Claude", "Model jalan, outfit bergerak.", "# KONSEP\nModel: [GENDER / GAYA]\nOutfit: [DETAIL_PAKAIAN]\nLokasi: [RUNWAY / JALAN / STUDIO]\nKamera: [FOLLOW / SLOW_PAN]\n\n# OUTPUT\nPrompt Inggris fashion video, gerakan kain natural, pose percaya diri.", "", "Veo / Kling"],
+[74, "74. Video Otomotif / Rolling Shot", "Video", "ChatGPT / Gemini / Claude", "Mobil jalan, rolling shot stabil.", "# KONSEP\nKendaraan: [MOBIL / MOTOR]\nJalan: [TOL / GUNUNG / KOTA_MALAM]\nKecepatan: [PELAN / KENCANG]\nKamera: [ROLLING / DRONE_FOLLOW]\n\n# OUTPUT\nPrompt Inggris otomotif, motion blur jalan, bodi tajam, suara mesin (jika ada).", "", "Veo / Kling"],
+[75, "75. Video Alam / Satwa Liar (Dokumenter)", "Video", "ChatGPT / Gemini / Claude", "Dokumenter alam natural.", "# KONSEP\nSatwa / alam: [HEWAN / LANSKAP]\nPerilaku: [BERBURU / MAKAN / TERBANG]\nLokasi: [HUTAN / LAUT / SAVANA]\nGaya: [DOKUMENTER / BBC_STYLE]\n\n# OUTPUT\nPrompt Inggris dokumenter alam, gerakan hewan natural, lighting alami.", "", "Sora / Veo"],
+[76, "76. Horror / Thriller / Suspense Shot", "Video", "ChatGPT / Gemini / Claude", "Tegang, gelap, jangan gore.", "# KONSEP\nLokasi: [RUMAH_TUA / HUTAN / LORONG]\nAncaman: [BAYANGAN / SUARA / SOSOK]\nKarakter: [KORBAN / PENASARAN]\nMood: [TEGANG / MISTERIUS]\n\n# OUTPUT\nPrompt Inggris horror suspense, lighting gelap, bayangan, ketegangan tanpa gore berlebihan.", "", "Veo / Sora"],
+[77, "77. Video Musik / Visual Abstrak Ritmis", "Video", "ChatGPT / Gemini / Claude", "Visual ngikutin beat.", "# KONSEP\nMusik: [GENRE / BPM]\nVisual: [ABSTRAK / NEON / PARTIKEL]\nMood: [ENERGIK / DREAMY / GELAP]\n\n# OUTPUT\nPrompt Inggris visual musik, gerakan sinkron beat, warna ritmis.", "", "Runway / Pika"],
+[78, "78. Video Tutorial / Hands-On POV (Close-Up)", "Video", "ChatGPT / Gemini / Claude", "POV tangan, jelas step-by-step.", "# KONSEP\nTutorial: [MASAK / RAKIT / MAKEUP / SERVIS]\nTangan: [TANGAN_KANAN / DUA_TANGAN]\nAlat: [DAFTAR_ALAT]\nKamera: [POV_TOP_DOWN / CLOSE_UP]\n\n# OUTPUT\nPrompt Inggris POV tutorial, tangan stabil, langkah jelas, fokus tajam.", "", "Veo / Runway"],
+[79, "79. Reveal Logo / Bumper Intro 3D", "Video", "ChatGPT / Gemini / Claude", "Intro 3 detik, bersih, stabil di akhir.", "# KONSEP\nIdentitas: [SIMBOL_LOGO / TEKS_UTAMA]\nAnimasi: [CAHAYA_NEON / CAIRAN_LOGAM / PARTIKEL_EMAS / MINIMAL_FLAT]\nWarna: [WARNA_UTAMA_DAN_LATAR]\nDurasi: [3_5_DETIK]\n\n# OUTPUT\nPrompt Inggris intro profesional, fokus tengah, berhenti stabil di frame akhir.", "", "Runway / Pika"],
+[80, "80. Video Real Estate / Tur Ruangan Halus", "Video", "ChatGPT / Gemini / Claude", "Tur ruangan gimbal stabil.", "# KONSEP\nProperti: [RUMAH / VILA / KAFE / KANTOR]\nRute: [MELUNCUR_MASUK_DARI_PINTU_KE_RUANG_UTAMA]\nLighting: [TERANG_ALAMI_HANGAT]\n\n# OUTPUT\nPrompt Inggris tur properti, gimbal stabil, tanpa distorsi dinding, luas & nyaman.", "", "Veo / Sora"],
+[81, "81. Video Image-to-Video (Menghidupkan Foto)", "Video", "ChatGPT / Gemini / Claude", "Foto jadi hidup, wajah tetap sama.", "# KONSEP\nFoto sumber: [JELASKAN_ISI_FOTO_YANG_DIUPLOAD]\nWajib bergerak: [RAMBUT / AWAN / AIR / MATA / KAMERA_ZOOM_HALUS]\nWajib diam: [WAJAH / BENTUK_PRODUK / TEKS_LOGO]\nKecepatan: [SANGAT_HALUS_NATURAL]\n\n# OUTPUT\nPrompt Inggris Image-to-Video, cegah perubahan wajah/bentuk, hanya gerakan hidup realistis.", "", "Kling / Runway"],
+[82, "82. Video Storyboard Multi-Klip (Konsisten Karakter)", "Video", "ChatGPT / Gemini / Claude", "Character Lock di semua klip.", "# KONSEP\nJumlah klip: [JUMLAH_KLIP, mis. 3 sampai 6]\nCharacter Lock: [CIRI_FISIK, PAKAIAN, WARNA_TETAP]\nAlur: [AWAL -> TENGAH -> AKHIR]\nGaya & rasio: [SINEMATIK / ANIME | 9:16 / 16:9]\n\n# OUTPUT\nPecah Klip 1 sampai Klip [JUMLAH_KLIP, mis. 3 sampai 6]. Tiap klip ulang Character Lock + shot, aksi, durasi, transisi.", "", "Veo / Sora"],
+[83, "83. Video Edukasi / Explainer Visual", "Video", "ChatGPT / Gemini / Claude", "Edukasi visual, metafora jelas.", "# KONSEP\nTopik: [TOPIK_SINGKAT]\nMetafora: [MISAL: animasi bola bumi / aliran data / mesin bekerja]\nGaya: [3D_CLEAN / FLAT_ANIMASI / WHITEBOARD]\nAudiens: [ANAK / UMUM / PROFESIONAL]\n\n# OUTPUT\nPrompt Inggris explainer, visual metafora jelas, gerakan halus, teks minimal.", "", "Veo / Runway"],
+[84, "84. Video Retro VHS / Found Footage", "Video", "ChatGPT / Gemini / Claude", "VHS jadul, grain, tracking.", "# KONSEP\nAdegan: [KELUARGA / JALAN / RUMAH_LAMA]\nEra: [80AN / 90AN]\nCacat VHS: [GRAIN / TRACKING / TANGGAL]\nMood: [NOSTALGIA / CREEPY]\n\n# OUTPUT\nPrompt Inggris VHS found footage, grain, warna pudar, goyangan handheld.", "", "Runway / Pika"],
+[85, "85. Video Fantasy / Sci-Fi Epic World", "Video", "ChatGPT / Gemini / Claude", "Dunia epik bergerak.", "# KONSEP\nDunia: [KERAJAAN_TERBANG / KOTA_MASA_DEPAN]\nKarakter: [KESATRIA / ROBOT / NAGA]\nAksi: [TERBANG / BERTARUNG / JELAJAH]\nMood: [EPIC / MAGIS]\n\n# OUTPUT\nPrompt Inggris fantasy epic, skala besar, gerakan sinematik, lighting magis.", "", "Sora / Veo"],
+[86, "86. Video Before-After / Transformasi", "Video", "ChatGPT / Gemini / Claude", "Transformasi jelas, before-after.", "# KONSEP\nBefore: [KONDISI_AWAL]\nAfter: [KONDISI_AKHIR]\nObjek: [RUMAH / WAJAH / PRODUK / RUANGAN]\nTransisi: [WIPE / MORPH / CUT]\n\n# OUTPUT\nPrompt Inggris before-after, perubahan jelas, transisi mulus, lighting konsisten.", "", "Veo / Kling"],
+[87, "87. Video Hook 3 Detik Pertama (Reels / TikTok)", "Video", "ChatGPT / Gemini / Claude", "Hook langsung stop scroll.", "# KONSEP\nHook: [OBJEK_MENDEKAT_CEPAT / REAKSI_EKSPRESIF / VISUAL_TAK_TERDUGA]\nTopik: [TOPIK_KONTEN]\nGaya: [SHOCK / LUCU / PENASARAN]\n\n# OUTPUT\n3 variasi prompt video 3 detik (9:16) yang stop scroll sejak detik pertama.", "", "Veo / Runway"],
+[88, "88. Video Komedi / Reaksi Ekspresif", "Video", "ChatGPT / Gemini / Claude", "Komedi natural, timing pas.", "# KONSEP\nSituasi lucu: [DESKRIPSI_SINGKAT]\nReaksi: [MELONGO / BINGUNG / TERTAWA_MENAHAN / PANIK_LUCU]\nKamera: [ZOOM_IN_CEPAT_ALA_SITKOM / HANDHELD]\n\n# OUTPUT\nPrompt Inggris komedi, timing ekspresi jelas, gerakan tubuh natural, framing terang.", "", "Veo / Kling"],
+[89, "89. Video Arsitektur / Desain Eksterior-Interior", "Video", "ChatGPT / Gemini / Claude", "Showcase arsitektur stabil.", "# KONSEP\nBangunan: [DESKRIPSI_BANGUNAN]\nFokus gerak: [CAHAYA_MATAHARI_BERGESER / POHON_BERGOYANG / AIR_KOLAM]\nKamera: [SMOOTH_GLIDE_HORIZONTAL]\n\n# OUTPUT\nPrompt Inggris showcase arsitektur, garis stabil, pantulan kaca realistis.", "", "Veo / Sora"],
+[90, "90. Video dengan Desain Audio & SFX Terintegrasi", "Video", "ChatGPT / Gemini / Claude", "Visual + Audio + SFX terpisah jelas.", "# KONSEP\nVisual: [ADEGAN_SINGKAT]\nAmbience: [HUJAN / KOTA / ANGIN / KAFE]\nSFX: [LANGKAH_KAKI / PINTU / PERCIKAN / KLIK]\nDialog: [DIALOG]\n\n# OUTPUT\nPrompt Inggris pisahkan VISUAL, CAMERA, AUDIO/SFX untuk model video bersuara (Veo/Sora).", "", "Veo / Sora"],
+[91, "91. Ide Konten Viral Harian (TikTok / Reels / Shorts)", "Ide", "Claude / ChatGPT / Gemini", "Hook 3 detik + isi + CTA.", "# PERAN\nShort-Form Content Strategist.\n\n# KONTEKS\nNiche: [NICHE]\nPenonton: [SIAPA_MEREKA_DAN_MASALAHNYA]\nGaya: [EDUKASI / HIBURAN / TUTORIAL / CERITA]\nJumlah: [10_ATAU_20_IDE]\n\n# OUTPUT\nTiap ide: Hook 3 detik, isi singkat, CTA. Bagi: Edukasi, Relatable, Kontroversi Ringan/Opini.", "", ""],
+[92, "92. Ide Bisnis Kecil / Sampingan Modal Minim", "Ide", "Claude / ChatGPT / Gemini", "10 ide + modal + 5 pelanggan pertama.", "# KONTEKS\nModal: [NOMINAL_RP]\nWaktu: [JAM_PER_HARI]\nSkill: [DAFTAR_SKILL]\nLokasi: [KOTA / ONLINE / SEKOLAH_KAMPUS]\n\n# OUTPUT\n10 ide realistis: konsep, estimasi modal, cara dapat 5 pelanggan pertama, risiko utama.", "", ""],
+[93, "93. Ide Proyek Portofolio Coding / Developer", "Ide", "Claude / ChatGPT / Gemini", "Bukan To-Do List lagi.", "# KONTEKS\nStack: [WEB / MOBILE / BACKEND / AI]\nLevel: [PEMULA / MENENGAH]\nTujuan: [LAMAR_KERJA / FREELANCE / TUGAS_AKHIR / SIDE_PROJECT]\n\n# OUTPUT\n7 ide app masalah nyata (bukan To-Do/Kalkulator): fitur MVP, nilai jual portofolio, estimasi kesulitan.", "", ""],
+[94, "94. Ide Fitur Baru untuk Aplikasi yang Sudah Ada", "Ide", "Claude / ChatGPT / Gemini", "Quick Win / Pembeda / Retensi.", "# KONTEKS\nApp: [DESKRIPSI_APP]\nMasalah user: [KELUHAN_ATAU_HAMBATAN]\nBatasan: [RINGAN / TANPA_BACKEND_MAHAL / MOBILE_FIRST]\n\n# OUTPUT\n10 ide fitur: Quick Win, Pembeda Unik, Retensi.", "", ""],
+[95, "95. Ide Nama Brand, Aplikasi & Tagline", "Ide", "Claude / ChatGPT / Gemini", "15 nama + arti + tagline.", "# KONTEKS\nBisnis: [DESKRIPSI]\nKesan: [MODERN / LOKAL_HANGAT / MEWAH / SIMPLE]\nBahasa: [INDONESIA / INGGRIS / CAMPURAN / KATA_BARU]\nHindari kata: [KATA_TERLARANG]\n\n# OUTPUT\n15 nama pendek mudah diingat dibagi 3 gaya, tiap nama + arti + 1 tagline.", "", ""],
+[96, "96. Ide Cerita / Premis Film Pendek & Cerpen", "Ide", "Claude / ChatGPT / Gemini", "10 premis + logline + twist.", "# KONTEKS\nGenre: [DRAMA / THRILLER / SCI-FI / KOMEDI / HOROR / ROMANCE]\nLatar: [MISAL: Indonesia masa kini / desa / masa depan]\nFormat: [FILM_PENDEK / CERPEN / KOMIK / VIDEO_AI]\nHindari klise: [KLISE_YANG_DIHINDARI]\n\n# OUTPUT\n10 premis: Logline 1 kalimat + konflik + 1 twist mengejutkan.", "", ""],
+[97, "97. Ide Desain Poster / Kampanye Visual", "Ide", "Claude / ChatGPT / Gemini", "8 konsep + metafora + palet + headline.", "# KONTEKS\nTema: [TEMA]\nPesan: [PESAN_YANG_INGIN_DISAMPAIKAN]\nAudiens: [REMAJA / UMUM / PROFESIONAL]\n\n# OUTPUT\n8 konsep visual: metafora gambar, palet, tipografi, headline singkat.", "", ""],
+[98, "98. Ide Produk Digital untuk Dijual Online", "Ide", "Claude / ChatGPT / Gemini", "10 produk + masalah + harga.", "# KONTEKS\nKeahlian: [TOPIK]\nPlatform: [LYNK_ID / GUMROAD / SHOPEE / WA]\nPembeli: [PELAJAR / UMKM / KREATOR / UMUM]\n\n# OUTPUT\n10 ide produk digital (template, e-book, preset, toolkit, aset): masalah + saran harga.", "", ""],
+[99, "99. Ide Otomatisasi Pekerjaan Sehari-Hari", "Ide", "Claude / ChatGPT / Gemini", "Dari no-code sampai semi-teknis.", "# KONTEKS\nTugas berulang: [DAFTAR_TUGAS_RUTIN]\nTools: [HP / LAPTOP / SHEETS / WA / TELEGRAM]\n\n# OUTPUT\n7 ide otomatisasi dari paling sederhana (tanpa coding) sampai semi-teknis + estimasi waktu hemat.", "", ""],
+[100, "100. Ide Artikel Blog / Thread / Newsletter", "Ide", "Claude / ChatGPT / Gemini", "12 judul klik tanpa clickbait palsu.", "# KONTEKS\nTopik: [TOPIK]\nSudut pandang: [KONTEKS]\nTujuan: [EDUKASI / BANGUN_AUDIENS / JUALAN_HALUS]\n\n# OUTPUT\n12 ide judul klik tanpa clickbait palsu + 3 poin kerangka isi tiap judul.", "", ""],
+[101, "101. Ide Video YouTube Long-Form", "Ide", "Claude / ChatGPT / Gemini", "Judul + thumbnail + Hook 30 detik.", "# KONTEKS\nNiche: [NICHE]\nDurasi: [8_15_MENIT]\nGaya: [TUTORIAL / DOKUMENTER / REVIEW / STORYTELLING]\n\n# OUTPUT\n10 ide video: Judul tajam + konsep thumbnail (max 3 kata + visual) + alur Hook 30 detik.", "", ""],
+[102, "102. Ide Hook & Pembuka Presentasi / Konten", "Ide", "Claude / ChatGPT / Gemini", "10 hook 4 variasi.", "# KONTEKS\nTopik: [TOPIK]\nAudiens: [SIAPA]\nMitos/masalah: [MITOS_ATAU_MASALAH]\n\n# OUTPUT\n10 hook: Pertanyaan menusuk, Fakta mengejutkan, Cerita singkat, Kontras sebelum-sesudah.", "", ""],
+[103, "103. Ide Solusi Masalah (Lateral Thinking)", "Ide", "Claude / ChatGPT / Gemini", "7 solusi gak biasa, pilih 2 realistis.", "# KONTEKS\nMasalah buntu: [DESKRIPSI_MASALAH]\nSolusi lama gagal: [SOLUSI_LAMA]\nBatasan: [BATASAN]\n\n# OUTPUT\n7 ide solusi di luar cara standar, lalu pilih 2 paling realistis untuk diuji minggu ini.", "", ""],
+[104, "104. Ide Tema & Konten Website / Landing Page", "Ide", "Claude / ChatGPT / Gemini", "5 konsep + mood + copy hero.", "# KONTEKS\nUsaha: [NAMA_DAN_BIDANG]\nTujuan web: [DAPAT_LEAD / JUALAN / PORTOFOLIO / INFORMASI]\nKesan: [PROFESIONAL / HANGAT / MODERN / KREATIF]\n\n# OUTPUT\n5 konsep: mood visual, struktur section, copy hero, fitur interaktif peningkat kepercayaan.", "", ""],
+[105, "105. Ide Promosi & Campaign Musiman / Event", "Ide", "Claude / ChatGPT / Gemini", "7 kampanye + mekanisme + CTA.", "# KONTEKS\nMomen: [LEBARAN / AKHIR_TAHUN / LAUNCHING / 17_AGUSTUS / DLL]\nProduk: [NAMA_PRODUK]\nBudget: [ORGANIK_GRATIS / BUDGET_KECIL]\n\n# OUTPUT\n7 ide kampanye (bundling, UGC, hitung mundur, dll) + mekanisme singkat + CTA.", "", ""],
+[106, "106. Ide Riset Kata Kunci & Topik Trending", "Ide", "Claude / ChatGPT / Gemini", "Keyword + topik yang dicari orang.", "# KONTEKS\nNiche: [NICHE]\nPlatform: [YOUTUBE / TIKTOK / GOOGLE / BLOG]\nTarget: [TRAFFIC / FOLLOWER / JUALAN]\n\n# OUTPUT\n20 keyword + topik trending: volume kira-kira, intent, angle konten yang beda.", "", ""],
+[107, "107. Ide Kolaborasi / Networking / Komunitas", "Ide", "Claude / ChatGPT / Gemini", "Kolab yang win-win.", "# KONTEKS\nBidang: [BIDANG]\nPartner ideal: [KREATOR / UMKM / KOMUNITAS]\nTujuan: [GROWTH / JUALAN / BELAJAR]\n\n# OUTPUT\n7 ide kolaborasi: bentuk, benefit tiap pihak, cara ajak yang sopan + contoh DM.", "", ""],
+[108, "108. Ide Gamifikasi (Bikin Pengguna Ketagihan)", "Ide", "Claude / ChatGPT / Gemini", "Bikin user balik terus.", "# KONTEKS\nApp / konten: [DESKRIPSI_APP]\nPerilaku target: [BALIK_TIAP_HARI / SELESAIKAN_TUGAS / AJAK_TEMAN]\nBatasan: [TANPA_JUDI / ETIS / RINGAN]\n\n# OUTPUT\n8 ide gamifikasi: poin, streak, badge, level, leaderboard + risiko kecanduan & cara jaga etis.", "", ""],
+[109, "109. Ide Peningkatan Penjualan & Konversi (CRO)", "Ide", "Claude / ChatGPT / Gemini", "Naikin konversi tanpa bakar duit.", "# KONTEKS\nProduk: [NAMA_PRODUK]\nFunnel sekarang: [TRAFFIC -> VIEW -> CHAT -> BELI]\nMasalah: [BANYAK_CHAT_GAK_BELI / CART_DITINGGAL]\n\n# OUTPUT\n10 ide CRO: perubahan halaman/chat/offer + cara ukur + prioritas dampak/usaha.", "", ""],
+[110, "110. Ide Hadiah, Merch & Bonus Pelanggan", "Ide", "Claude / ChatGPT / Gemini", "Hadiah yang kepake, bukan murahan.", "# KONTEKS\nBisnis: [NAMA_BISNIS]\nBudget per hadiah: [NOMINAL_RP]\nKesan: [UNIK / BERGUNA / BERKESAN]\n\n# OUTPUT\n10 ide hadiah fisik + bonus digital yang tidak murahan dan benar-benar terpakai.", "", ""],
+[111, "111. Ide Kursus Mini / Workshop / Materi Edukasi", "Ide", "Claude / ChatGPT / Gemini", "Judul kelas + silabus + proyek.", "# KONTEKS\nTopik dikuasai: [TOPIK]\nLevel peserta: [PEMULA / MENENGAH]\nDurasi: [60_MENIT / 3_HARI / 5_MODUL]\n\n# OUTPUT\n5 ide judul kelas + silabus ringkas + 1 proyek praktik + hasil nyata di akhir.", "", ""],
+[112, "112. Ide Seri Konten 30 Hari Tanpa Kehabisan Bahan", "Ide", "Claude / ChatGPT / Gemini", "Hari 1-30 tabel rapi.", "# KONTEKS\nTopik besar: [TOPIK]\nFormat: [VIDEO_PENDEK / CAROUSEL / ARTIKEL / THREAD]\nAudiens: [TARGET]\n\n# OUTPUT\n30 ide berurutan (Hari 1-30): Hari, Pilar Konten, Judul/Ide, Tujuan (Jangkauan / Kepercayaan / Penjualan).", "", ""],
+[113, "113. Ide Desain UI Interaktif & Micro-Interaction", "Ide", "Claude / ChatGPT / Gemini", "Bikin app terasa mahal tapi ringan.", "# KONTEKS\nWeb / app: [DESKRIPSI]\nGaya: [MINIMALIS / GLASSMORPHISM / MODERN_TECH]\n\n# OUTPUT\n10 ide micro-interaction: hover, transisi tab, loading, empty state, feedback tombol — terasa mahal tapi ringan di HP.", "", ""],
+[114, "114. Ide Script AI Agent / Asisten Pribadi", "Ide", "Claude / ChatGPT / Gemini", "5 asisten AI khusus.", "# KONTEKS\nMasalah harian: [CONTOH: belajar bahasa / atur jadwal / riset]\nGaya asisten: [TEGAS / SANTAI / ANALITIS]\n\n# OUTPUT\n5 ide asisten AI: peran utama, aturan batasan, input dari saya, format output otomatis.", "", ""],
+[115, "115. Ide Eksperimen Konten Visual (A/B Testing)", "Ide", "Claude / ChatGPT / Gemini", "6 variasi yang gampang dibandingin.", "# KONTEKS\nProduk / channel: [NAMA]\nVisual lama: [DESKRIPSI_LAMA]\nMetrik: [CTR / WATCH_TIME / SAVE / SHARE]\n\n# OUTPUT\n6 ide eksperimen (sudut pandang, warna, komposisi, gaya teks) yang jelas bedanya agar mudah dibandingkan.", "", ""],
+[116, "116. Ide Storytelling Brand (Tentang Kami / Profil)", "Ide", "Claude / ChatGPT / Gemini", "5 sudut pandang + paragraf pembuka.", "# KONTEKS\nAwal mula: [CERITA_SINGKAT]\nNilai: [NILAI]\nPerasaan pembaca: [PERCAYA / BANGGA / DEKAT]\n\n# OUTPUT\n5 sudut pandang cerita brand (Perjalanan, Misi, Masalah Pelanggan, Di Balik Layar, Nilai Lokal) + contoh paragraf pembuka.", "", ""],
+[117, "117. Ide Validasi Cepat Sebelum Bikin Produk Besar", "Ide", "Claude / ChatGPT / Gemini", "Uji pasar tanpa bikin produk penuh.", "# KONTEKS\nIde: [IDE]\nBudget uji: [GRATIS / MINIMAL]\nWaktu tes: [3_7_HARI]\n\n# OUTPUT\n5 cara cepat uji minat pasar nyata tanpa buat produk penuh + indikator sukses/gagal jelas.", "", ""],
+[118, "118. Ide Optimasi Profil & Bio Sosmed / Portofolio", "Ide", "Claude / ChatGPT / Gemini", "Bio langsung jelas + CTA.", "# KONTEKS\nPlatform: [INSTAGRAM / TIKTOK / LINKEDIN / GITHUB]\nProfesi: [FOKUS]\nTarget pengunjung: [KLIEN / REKRUTER / FOLLOWER]\n\n# OUTPUT\n5 ide struktur Bio: siapa saya, manfaat buat pengunjung, bukti/karya, CTA utama.", "", ""],
+[119, "119. Ide Komunitas & Event Lokal / Online", "Ide", "Claude / ChatGPT / Gemini", "7 aktivitas bikin betah.", "# KONTEKS\nTopik: [TOPIK]\nFormat: [ONLINE_LIVE / OFFLINE_SANTAI]\nPeserta: [10_50_ORANG]\n\n# OUTPUT\n7 ide aktivitas interaktif bikin peserta aktif ngobrol & betah ikut lagi.", "", ""],
+[120, "120. Ide Peta Jalan Proyek 90 Hari (Ide ke Eksekusi)", "Ide", "Claude / ChatGPT / Gemini", "3 fase: Fondasi -> Uji -> Optimasi.", "# KONTEKS\nIde: [IDE]\nWaktu luang: [JAM_PER_HARI]\nResource: [ALAT_SKILL_MODAL]\n\n# OUTPUT\nUbah ide jadi 3 fase:\n- Hari 1-30: Fondasi & MVP\n- Hari 31-60: Peluncuran uji coba & perbaikan\n- Hari 61-90: Optimasi, konsistensi, pengembangan.\nSertakan milestone + checklist tiap fase.", "", ""]
 ];
-let TEMPLATES=RAW.map(r=>({id:r[0],title:r[1],cat:r[2],ai:r[3],desc:r[4],body:r[5]}));
-let cur='all';let favs=JSON.parse(localStorage.getItem('pv-favs')||'[]');let current=null;let values={};
-function getPlaceholders(body){let m=body.match(/\[([^\]]+)\]/g)||[];let s=new Set();let o=[];m.forEach(x=>{if(!s.has(x)){s.add(x);o.push(x)}});return o}
-function prettyLabel(ph){let inner=ph.slice(1,-1);let name=inner.split(/, mis\. |, contoh: |, mis\.| \/ /)[0].replace(/_/g,' ').toLowerCase().replace(/^\w/,c=>c.toUpperCase());let hint=inner.includes('mis.')?inner.split('mis.')[1].trim():inner.includes('/')?inner.split('/').slice(1).join('/').trim():'';return {name,hint}}
-function render(){let q=document.getElementById('search').value.toLowerCase();let list=TEMPLATES.filter(t=>{if(cur==='Favorit'&&!favs.includes(t.id))return false;if(cur!=='all'&&cur!=='Favorit'&&t.cat!==cur)return false;return (t.title+t.desc+t.ai).toLowerCase().includes(q)});document.getElementById('grid').innerHTML=list.map(t=>{let cls=t.cat==='Image'?'tag i':t.cat==='Video'?'tag v':t.cat==='Ide'?'tag o':'tag t';let ph=getPlaceholders(t.body).length;let isFav=favs.includes(t.id);return `<div class="tcard"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${cls}">${t.cat.toUpperCase()}</span><span class="tag t">${t.ai}</span><span class="tag t">${ph} kolom isian</span></div><h3>${t.title}</h3><p>${t.desc}</p><div style="display:flex;gap:8px"><button onclick="openBuilder(${t.id})">Isi Form & Buat Prompt</button><button onclick="toggleFav(${t.id})" style="flex:0 0 52px;padding:11px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer">${isFav?'❤️':'🤍'}</button></div></div>`}).join('')||'<p style="color:var(--muted)">Gak ketemu.</p>';document.getElementById('total3').innerText=list.length+' template';document.getElementById('totalTop').innerText=TEMPLATES.length;document.getElementById('favTop').innerText=favs.length}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('pv-favs',JSON.stringify(favs));render()}
-function setF(f,el){cur=f;document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('active',b.dataset.pill===f));document.querySelectorAll('.drawer a').forEach(a=>a.classList.toggle('active',a.dataset.nav===f));render()}
-function goNav(f,el){closeDrawer();setF(f,el);setTimeout(()=>{document.getElementById('gridTitle').scrollIntoView({behavior:'smooth'})},80)}
-function openBuilder(id){current=TEMPLATES.find(t=>t.id===id);values={};document.getElementById('sheetTag').innerText=current.cat.toUpperCase()+' • '+current.ai;document.getElementById('sheetTitle').innerText=current.title;document.getElementById('sheetDesc').innerText=current.desc;let phs=getPlaceholders(current.body);document.getElementById('fields').innerHTML=phs.map((ph,i)=>{let lb=prettyLabel(ph);let isLong=ph.length>60||ph.toLowerCase().includes('tempel')||ph.toLowerCase().includes('kode');return `<div class="field"><label>${i+1}. ${lb.name} ${lb.hint?`<span>— ${lb.hint.slice(0,60)}</span>`:''}</label>${isLong?`<textarea rows="3" data-ph="${ph}" placeholder="Isi: ${lb.hint||lb.name}..."></textarea>`:`<input data-ph="${ph}" placeholder="Isi: ${lb.hint||lb.name}...">`}</div>`}).join('');document.querySelectorAll('#fields input, #fields textarea').forEach(inp=>{inp.addEventListener('input',()=>{values[inp.dataset.ph]=inp.value;updatePreview()})});updatePreview();document.getElementById('sheet').classList.add('open');document.body.style.overflow='hidden'}
-function buildFinal(){let out=current.body;Object.keys(values).forEach(ph=>{let v=values[ph]?.trim();if(v) out=out.split(ph).join(v)});return out}
-function updatePreview(){document.getElementById('preview').innerHTML=buildFinal().replace(/\[([^\]]+)\]/g,'<b>[$1]</b>')}
-function resetForm(){values={};document.querySelectorAll('#fields input, #fields textarea').forEach(i=>i.value='');updatePreview()}
-function copyFinal(){let txt=buildFinal();let missing=(txt.match(/\[([^\]]+)\]/g)||[]).length;if(missing>0&&!confirm(`Masih ada ${missing} kolom [ ... ] yang belum diisi. Tetap copy?`))return;navigator.clipboard.writeText(txt);let t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
-function closeSheet(){document.getElementById('sheet').classList.remove('open');document.body.style.overflow=''}
-function toggleTheme(){let d=document.body.classList.toggle('dark');localStorage.setItem('pv-theme',d?'dark':'light')}
-if(localStorage.getItem('pv-theme')==='dark')document.body.classList.add('dark');
-function toggleDrawer(){let d=document.getElementById('drawer');let o=document.getElementById('overlay');let b=document.getElementById('floatBtn');let open=d.classList.contains('open');if(open){d.classList.remove('open');o.classList.remove('show');b.classList.remove('open');document.body.style.overflow=''}else{d.classList.add('open');o.classList.add('show');b.classList.add('open');document.body.style.overflow='hidden'}}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');document.getElementById('floatBtn').classList.remove('open');document.body.style.overflow=''}
-document.getElementById('search').addEventListener('input',render);render();
+
+/* ===== UTIL ===== */
+const $=function(id){return document.getElementById(id)};
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ESC[c]})};
+const store={
+  raw:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  setRaw:function(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},
+  json:function(k,ok,fb){try{const r=localStorage.getItem(k);if(r==null)return fb;const v=JSON.parse(r);return ok(v)?v:fb}catch(e){return fb}},
+  setJson:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+
+/* ===== KATEGORI: [kunci, judul grid, label pill] ===== */
+const CATS=[
+  ['all','Semua Template','Semua'],['Coding','Coding','Coding'],['Bisnis','Bisnis & Konten','Bisnis'],
+  ['Image','Gambar','Gambar'],['Video','Video','Video'],['Ide','Ide','Ide'],
+  ['Belajar','Belajar & Analisis','Belajar'],['Produktivitas','Produktivitas','Produktivitas'],['Favorit','Favoritku','Favorit']
+];
+const CAT_LABEL={};CATS.forEach(function(c){CAT_LABEL[c[0]]=c[2]});
+const CAT_WORDS={Image:'image gambar foto',Video:'video film',Bisnis:'bisnis konten',Belajar:'belajar analisis',Ide:'ide'};
+
+/* ===== PARSER PLACEHOLDER ===== */
+const SPLIT=/\s+\/\s+/;
+function prettyName(s){
+  s=s.replace(/_/g,' ').replace(/\s+/g,' ').trim();
+  if(!s)return '';
+  if(s===s.toUpperCase())s=s.toLowerCase();
+  s=s.charAt(0).toUpperCase()+s.slice(1);
+  return s.replace(/\b(os|ui|ux|api|cta|seo|url|css|html|js|sql|ai|wa|hp|cpu|ram)\b/gi,function(w){return w.toUpperCase()});
+}
+function contextLabel(prefix){
+  const m=prefix.match(/([^:|\[\]\n]{1,40}):\s*$/);
+  return m?m[1].replace(/^[\s\-•*\d.)]+/,'').trim():'';
+}
+function parseSlot(inner,prefix){
+  let s=inner.trim(),ex=null,opts=[],hint='';
+  const ctx=contextLabel(prefix);
+  const c1=s.match(/^(?:CONTOH|MISAL)\s*:\s*([\s\S]*)$/i);
+  if(c1){ex=c1[1].trim();s=''}
+  else{const c2=s.match(/^([\s\S]*?),\s*(?:mis\.?|misal|contoh)\s*:?\s*([\s\S]*)$/i);if(c2){s=c2[1].trim();ex=c2[2].trim()}}
+  let name='';
+  if(s.indexOf('|')>-1){
+    name=ctx||'Isian';hint=s.replace(/_/g,' ');
+  }else if(SPLIT.test(s)){
+    opts=s.split(SPLIT).map(function(x){return x.trim()}).filter(Boolean);
+    name=ctx||'Pilihan';
+  }else if(ctx&&ex===null&&/,|->/.test(s)){
+    name=ctx;hint=s.replace(/_/g,' ');
+  }else{
+    name=s?prettyName(s):(ctx||'Isian');
+  }
+  if(ex!==null){
+    hint=ex;
+    if(!opts.length&&SPLIT.test(ex)){opts=ex.split(SPLIT).map(function(x){return x.trim()}).filter(Boolean)}
+  }
+  const long=!opts.length&&(inner.length>60||/tempel|kode|error|draf|query|dialog|cerita|yaml|(^|[^a-z])log([^a-z]|$)/i.test(inner));
+  return {name:name,hint:hint,opts:opts,long:long};
+}
+function compile(t){
+  const re=/\[([^\]\n]+)\]/g,body=t.body,segs=[],slots=[],map=new Map();
+  let last=0,m;
+  while((m=re.exec(body))){
+    if(m.index>last)segs.push(body.slice(last,m.index));
+    const key=m[1].trim();
+    let i=map.get(key);
+    if(i===undefined){
+      const ls=body.lastIndexOf('\n',m.index-1)+1;
+      const slot=parseSlot(key,body.slice(ls,m.index));
+      slot.token=m[0];
+      i=slots.push(slot)-1;map.set(key,i);
+    }
+    segs.push({i:i});
+    last=re.lastIndex;
+  }
+  if(last<body.length)segs.push(body.slice(last));
+  t.segs=segs;t.slots=slots;
+}
+
+/* ===== INISIALISASI DATA (sekali jalan) ===== */
+const TEMPLATES=RAW.map(function(r){
+  return {id:r[0],title:r[1],cat:r[2],ai:r[3],desc:r[4],body:r[5],role:r[6]||'',target:r[7]||'',meta:r[2]==='Image'||r[2]==='Video'};
+});
+const byId=new Map();
+const counts={};
+TEMPLATES.forEach(function(t){
+  compile(t);
+  t.search=[t.title,t.desc,t.ai,t.role,t.target,t.cat,CAT_WORDS[t.cat]||'',t.body].join(' ').toLowerCase();
+  byId.set(t.id,t);
+  counts[t.cat]=(counts[t.cat]||0)+1;
+});
+
+/* ===== STATE ===== */
+const PAGE=20;
+let cur='all',query='',shown=0,currentList=[];
+let favSet=new Set(store.json('pv-favs',Array.isArray,[]).filter(function(n){return Number.isInteger(n)&&byId.has(n)}));
+let drafts=store.json('pv-drafts',function(v){return v&&typeof v==='object'&&!Array.isArray(v)},{});
+let current=null,vals=[],pendingOpen=null,saveT=0,storageWarned=false;
+
+/* ===== TEMA ===== */
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function syncTheme(){
+  const d=document.body.classList.contains('dark');
+  $('themeIcon').innerHTML=d?SUN:MOON;
+  $('themeBtn').setAttribute('aria-pressed',d?'true':'false');
+  $('themeBtn').setAttribute('aria-label',d?'Ganti ke mode terang':'Ganti ke mode gelap');
+}
+function toggleTheme(){
+  const d=document.body.classList.toggle('dark');
+  store.setRaw('pv-theme',d?'dark':'light');
+  syncTheme();
+}
+
+/* ===== TOAST ===== */
+let toastT=0;
+function toast(msg,type){
+  const t=$('toast');
+  t.textContent=msg;
+  t.className='toast show'+(type==='err'?' err':'');
+  clearTimeout(toastT);
+  toastT=setTimeout(function(){t.classList.remove('show')},type==='err'?3400:1800);
+}
+
+/* ===== RENDER GRID ===== */
+function getList(){
+  const words=query?query.split(/\s+/):[];
+  return TEMPLATES.filter(function(t){
+    if(cur==='Favorit'){if(!favSet.has(t.id))return false}
+    else if(cur!=='all'&&t.cat!==cur)return false;
+    for(let i=0;i<words.length;i++){if(t.search.indexOf(words[i])<0)return false}
+    return true;
+  });
+}
+function catClass(c){return c==='Image'?'i':c==='Video'?'v':c==='Ide'?'o':'t'}
+function cardHTML(t,anim){
+  const fav=favSet.has(t.id);
+  const ai=t.meta
+    ?'<span class="tag m">Meta-Prompt → Paste ke ChatGPT/Gemini/Claude</span><span class="tag t">Hasil untuk: '+esc(t.target)+'</span>'
+    :'<span class="tag t">'+esc(t.ai)+'</span>';
+  return '<article class="tcard'+(anim?' anim':'')+'" data-id="'+t.id+'">'
+    +'<div class="tags"><span class="tag '+catClass(t.cat)+'">'+esc((CAT_LABEL[t.cat]||t.cat).toUpperCase())+'</span>'+ai+'<span class="tag t">'+t.slots.length+' kolom isian</span></div>'
+    +'<h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p>'
+    +'<div class="actions"><button type="button" class="btn-open" data-act="open" data-id="'+t.id+'">Isi Form &amp; Buat Prompt</button>'
+    +'<button type="button" class="btn-fav" data-act="fav" data-id="'+t.id+'" aria-pressed="'+fav+'" aria-label="Favorit: '+esc(t.title)+'">'+(fav?'❤️':'🤍')+'</button></div></article>';
+}
+function emptyHTML(){
+  const raw=$('search').value.trim();
+  if(raw){
+    return '<div class="empty"><b>Tidak ada hasil untuk “'+esc(raw)+'”</b><p>Coba kata kunci lain yang lebih umum.</p><button type="button" class="btn-soft" data-act="resetq">Reset Pencarian</button></div>';
+  }
+  if(cur==='Favorit'){
+    return '<div class="empty"><b>Belum ada favorit</b><p>Tekan tombol hati 🤍 di kartu template untuk menyimpannya di sini.</p><button type="button" class="btn-soft" data-act="all">Jelajahi Semua Template</button></div>';
+  }
+  return '<div class="empty"><b>Belum ada template</b><button type="button" class="btn-soft" data-act="all">Jelajahi Semua Template</button></div>';
+}
+function updateTitle(){
+  const c=CATS.filter(function(x){return x[0]===cur})[0]||CATS[0];
+  const raw=$('search').value.trim();
+  $('gridTitle').textContent=raw?('Hasil “'+raw+'”'+(cur==='all'?'':' di '+c[1])):c[1];
+}
+function updateMeta(){
+  const n=currentList.length,rest=n-shown,more=$('moreBtn');
+  $('total3').textContent=n+' template';
+  $('totalTop').textContent=TEMPLATES.length;
+  $('favTop').textContent=favSet.size;
+  more.hidden=rest<=0;
+  if(rest>0)more.textContent='Muat Lebih Banyak ('+rest+' lagi)';
+  updateTitle();
+}
+function appendMore(anim){
+  const next=currentList.slice(shown,shown+PAGE);
+  $('grid').insertAdjacentHTML('beforeend',next.map(function(t){return cardHTML(t,anim)}).join(''));
+  shown+=next.length;
+  updateMeta();
+}
+function renderGrid(anim){
+  currentList=getList();shown=0;
+  const g=$('grid');
+  if(!currentList.length){g.innerHTML=emptyHTML();updateMeta();return}
+  g.innerHTML='';
+  appendMore(anim);
+}
+function runSearch(){
+  query=$('search').value.trim().toLowerCase();
+  renderGrid(false);
+}
+
+/* ===== FILTER & NAVIGASI ===== */
+function syncNav(){
+  document.querySelectorAll('#pills button').forEach(function(b){
+    const on=b.dataset.pill===cur;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  document.querySelectorAll('.d-item').forEach(function(b){b.classList.toggle('active',b.dataset.nav===cur)});
+  const drawerOpen=$('drawer').classList.contains('open');
+  document.querySelectorAll('#bottomNav button').forEach(function(b){
+    const k=b.dataset.nav;
+    const on=k==='menu'?drawerOpen:(k!=='search'&&k===cur);
+    b.classList.toggle('active',on);
+    if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  });
+}
+function setF(f,anim){
+  cur=f;
+  syncNav();
+  renderGrid(anim!==false);
+  const p=document.querySelector('#pills button.active'),box=$('pills');
+  if(p&&box.scrollTo)box.scrollTo({left:p.offsetLeft-(box.clientWidth-p.offsetWidth)/2,behavior:'smooth'});
+}
+function scrollToGrid(){setTimeout(function(){$('gridTitle').scrollIntoView({behavior:'smooth',block:'start'})},90)}
+function goNav(f){
+  closeDrawer();
+  setF(f);
+  if(f==='all')setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'})},90);
+  else scrollToGrid();
+}
+function focusSearch(){
+  closeDrawer();
+  $('searchBox').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){$('search').focus({preventScroll:true})},350);
+}
+function toggleFav(id,btn){
+  const on=!favSet.has(id);
+  if(on)favSet.add(id);else favSet.delete(id);
+  if(!store.setJson('pv-favs',Array.from(favSet))&&!storageWarned){storageWarned=true;toast('Penyimpanan browser diblokir. Favorit hanya bertahan selama halaman terbuka.','err')}
+  btn.textContent=on?'❤️':'🤍';
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  if(cur==='Favorit'&&!on){
+    const card=btn.closest('.tcard');
+    currentList=currentList.filter(function(t){return t.id!==id});
+    if(card)card.remove();
+    shown=Math.max(0,shown-1);
+    if(!currentList.length){renderGrid(false);return}
+  }
+  updateMeta();
+}
+
+/* ===== LAYER: DRAWER & SHEET (Escape, Back, backdrop, scroll lock) ===== */
+let layers=[],skipPop=0,lastFocus=null;
+function syncLock(){document.body.style.overflow=layers.length?'hidden':''}
+function pushLayer(n){
+  layers.push(n);
+  try{history.pushState({pv:n},'')}catch(e){}
+  syncLock();
+}
+function dropLayer(n,viaPop){
+  const i=layers.lastIndexOf(n);
+  if(i>-1)layers.splice(i,1);
+  syncLock();
+  if(!viaPop&&history.state&&history.state.pv){skipPop++;try{history.back()}catch(e){skipPop=0}}
+}
+function toggleDrawer(){$('drawer').classList.contains('open')?closeDrawer():openDrawer()}
+function openDrawer(){
+  if($('drawer').classList.contains('open'))return;
+  lastFocus=document.activeElement;
+  $('drawer').classList.add('open');$('overlay').classList.add('show');
+  $('floatBtn').classList.add('open');$('floatBtn').setAttribute('aria-expanded','true');
+  pushLayer('drawer');syncNav();
+  setTimeout(function(){$('drawerClose').focus({preventScroll:true})},60);
+}
+function closeDrawer(viaPop){
+  if(!$('drawer').classList.contains('open'))return;
+  $('drawer').classList.remove('open');$('overlay').classList.remove('show');
+  $('floatBtn').classList.remove('open');$('floatBtn').setAttribute('aria-expanded','false');
+  dropLayer('drawer',viaPop);syncNav();
+  if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+function topClose(viaPop){
+  const t=layers[layers.length-1];
+  if(t==='sheet')closeSheet(viaPop);else if(t==='drawer')closeDrawer(viaPop);
+}
+window.addEventListener('popstate',function(){
+  if(skipPop>0){skipPop--;return}
+  topClose(true);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&layers.length){e.preventDefault();topClose(false);return}
+  if(e.key==='Tab'&&layers.length){
+    const root=layers[layers.length-1]==='sheet'?$('sheetIn'):$('drawer');
+    const f=Array.prototype.filter.call(root.querySelectorAll('a[href],button:not([disabled]),input,textarea'),function(x){return x.offsetParent!==null});
+    if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||document.activeElement===root)){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* ===== FORM BUILDER ===== */
+function build(){
+  const t=current;let text='',html='',filled=0;
+  t.segs.forEach(function(sg){
+    if(typeof sg==='string'){text+=sg;html+=esc(sg);return}
+    const v=(vals[sg.i]||'').trim(),tok=t.slots[sg.i].token;
+    if(v){text+=v;html+=esc(v)}else{text+=tok;html+='<b>'+esc(tok)+'</b>'}
+  });
+  t.slots.forEach(function(_,i){if((vals[i]||'').trim())filled++});
+  return {text:text,html:html,filled:filled,total:t.slots.length};
+}
+function emptyCount(){const b=build();return b.total-b.filled}
+function fieldsHTML(t){
+  return t.slots.map(function(s,i){
+    const ph='Isi: '+(s.hint||s.name)+'...';
+    const ctl=s.long
+      ?'<textarea id="f-'+i+'" data-idx="'+i+'" rows="3" autocomplete="off" placeholder="'+esc(ph)+'"></textarea>'
+      :'<input id="f-'+i+'" data-idx="'+i+'" autocomplete="off" placeholder="'+esc(ph)+'">';
+    const chips=s.opts.length
+      ?'<div class="chips" role="group" aria-label="Pilihan cepat: '+esc(s.name)+'">'+s.opts.map(function(o,k){return '<button type="button" class="chip" data-idx="'+i+'" data-opt="'+k+'" aria-pressed="false">'+esc(o)+'</button>'}).join('')+'</div>'
+      :'';
+    return '<div class="field" id="fw-'+i+'"><label for="f-'+i+'">'+(i+1)+'. '+esc(s.name)+(s.hint?' <span>— '+esc(s.hint.slice(0,60))+'</span>':'')+'</label>'+ctl+chips+'</div>';
+  }).join('');
+}
+function refresh(){
+  const b=build();
+  $('preview').innerHTML=b.html;
+  const empty=b.total-b.filled;
+  $('progressText').textContent=b.filled+'/'+b.total+' terisi • '+(empty?empty+' kosong':'lengkap');
+  $('progressBar').style.width=(b.total?Math.round(b.filled/b.total*100):100)+'%';
+  document.querySelectorAll('#fields .chip').forEach(function(c){
+    const s=current.slots[+c.dataset.idx];
+    c.setAttribute('aria-pressed',(vals[+c.dataset.idx]||'').trim()===s.opts[+c.dataset.opt]?'true':'false');
+  });
+  if(!$('confirmBar').hidden){if(empty)$('cfText').textContent='Masih ada '+empty+' kolom kosong. Tetap salin?';else hideConfirm()}
+  const any=vals.some(function(v){return (v||'').trim()});
+  const dn=$('draftNote');
+  if(any){dn.hidden=false;dn.textContent=dn.dataset.restored==='1'?'Draft sebelumnya dipulihkan • tersimpan otomatis':'Draft tersimpan otomatis di perangkat ini'}
+  else dn.hidden=true;
+}
+function saveDraft(){
+  clearTimeout(saveT);
+  if(!current)return;
+  const arr=current.slots.map(function(_,i){return vals[i]||''});
+  if(arr.some(function(v){return v.trim()}))drafts[current.id]=arr;else delete drafts[current.id];
+  if(!store.setJson('pv-drafts',drafts)&&!storageWarned){storageWarned=true;toast('Draft tidak bisa disimpan: penyimpanan browser diblokir.','err')}
+}
+function openBuilder(id,opener){
+  const t=byId.get(id);
+  if(!t)return;
+  current=t;
+  const d=drafts[t.id];
+  vals=t.slots.map(function(_,i){return Array.isArray(d)&&typeof d[i]==='string'?d[i]:''});
+  $('draftNote').dataset.restored=vals.some(function(v){return v.trim()})?'1':'0';
+  const tag=$('sheetTag');
+  tag.className='tag '+catClass(t.cat);
+  tag.textContent=(CAT_LABEL[t.cat]||t.cat).toUpperCase()+' • '+(t.meta?'Meta-Prompt':t.ai);
+  $('sheetTitle').textContent=t.title;
+  $('sheetDesc').textContent=t.desc;
+  const mn=$('metaNote');
+  if(t.meta){mn.hidden=false;mn.textContent='Meta-prompt: tempel hasilnya ke ChatGPT, Gemini, atau Claude dulu untuk mendapat prompt bahasa Inggris, lalu pakai di '+t.target+'.'}
+  else mn.hidden=true;
+  $('fields').innerHTML=fieldsHTML(t);
+  t.slots.forEach(function(_,i){$('f-'+i).value=vals[i]});
+  hideConfirm();
+  refresh();
+  $('sheetBody').scrollTop=0;
+  lastFocus=opener||document.activeElement;
+  $('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');
+  pushLayer('sheet');
+  $('sheetIn').focus({preventScroll:true});
+}
+function closeSheet(viaPop){
+  if(!$('sheet').classList.contains('open'))return;
+  saveDraft();
+  $('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');
+  hideConfirm();
+  dropLayer('sheet',viaPop);
+  if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+function resetForm(){
+  if(!current)return;
+  vals=current.slots.map(function(){return ''});
+  current.slots.forEach(function(_,i){$('f-'+i).value=''});
+  delete drafts[current.id];
+  store.setJson('pv-drafts',drafts);
+  $('draftNote').dataset.restored='0';
+  hideConfirm();refresh();
+}
+
+/* ===== COPY ===== */
+function legacyCopy(txt){
+  const prev=document.activeElement;
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus({preventScroll:true});ta.select();
+  try{ta.setSelectionRange(0,txt.length)}catch(e){}
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  if(prev&&prev.focus)prev.focus({preventScroll:true});
+  return ok;
+}
+async function copyText(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+    try{await navigator.clipboard.writeText(txt);return true}catch(e){}
+  }
+  return legacyCopy(txt);
+}
+async function copyAndMaybeOpen(url){
+  const ok=await copyText(build().text);
+  if(ok)toast('Prompt tersalin! Tempel ke AI kamu.');
+  else toast('Gagal menyalin otomatis. Pilih teks di preview lalu salin manual.','err');
+  if(url){
+    const w=window.open(url,'_blank');
+    if(w){try{w.opener=null}catch(e){}}
+    else toast('Pop-up diblokir. Buka AI secara manual.'+(ok?' Prompt sudah tersalin.':''),'err');
+  }
+}
+function showConfirm(n,url){
+  pendingOpen=url||null;
+  $('cfText').textContent='Masih ada '+n+' kolom kosong. Tetap salin?';
+  $('cfCopy').textContent=url?'Salin Tetap & Buka AI':'Salin Tetap';
+  $('confirmBar').hidden=false;
+}
+function hideConfirm(){$('confirmBar').hidden=true;pendingOpen=null}
+function jumpEmpty(){
+  if(!current)return;
+  const i=current.slots.findIndex(function(_,k){return !(vals[k]||'').trim()});
+  hideConfirm();
+  if(i<0)return;
+  const w=$('fw-'+i),el=$('f-'+i);
+  w.scrollIntoView({behavior:'smooth',block:'center'});
+  el.focus({preventScroll:true});
+  w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');
+  setTimeout(function(){w.classList.remove('flash')},1800);
+}
+
+/* ===== EVENT ===== */
+$('grid').addEventListener('click',function(e){
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+  const act=b.dataset.act;
+  if(act==='open')openBuilder(+b.dataset.id,b);
+  else if(act==='fav')toggleFav(+b.dataset.id,b);
+  else if(act==='all'){$('search').value='';query='';setF('all')}
+  else if(act==='resetq'){$('search').value='';runSearch();$('search').focus({preventScroll:true})}
+});
+$('moreBtn').addEventListener('click',function(){appendMore(true)});
+$('pills').addEventListener('click',function(e){const b=e.target.closest('[data-pill]');if(b)setF(b.dataset.pill)});
+$('drawer').addEventListener('click',function(e){const b=e.target.closest('[data-nav]');if(b)goNav(b.dataset.nav)});
+$('drawerClose').addEventListener('click',function(){closeDrawer()});
+$('overlay').addEventListener('click',function(){closeDrawer()});
+$('floatBtn').addEventListener('click',toggleDrawer);
+$('themeBtn').addEventListener('click',toggleTheme);
+$('heroSearch').addEventListener('click',focusSearch);
+$('bottomNav').addEventListener('click',function(e){
+  const b=e.target.closest('[data-nav]');
+  if(!b)return;
+  const k=b.dataset.nav;
+  if(k==='search')focusSearch();
+  else if(k==='menu')toggleDrawer();
+  else goNav(k);
+});
+let dT=0;
+$('search').addEventListener('input',function(){clearTimeout(dT);dT=setTimeout(runSearch,130)});
+$('search').addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(dT);runSearch();$('search').blur()}});
+$('searchBtn').addEventListener('click',function(){clearTimeout(dT);runSearch()});
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
+$('sheetClose').addEventListener('click',function(){closeSheet()});
+$('fields').addEventListener('input',function(e){
+  const el=e.target;
+  if(el.dataset.idx===undefined)return;
+  vals[+el.dataset.idx]=el.value;
+  refresh();
+  clearTimeout(saveT);saveT=setTimeout(saveDraft,300);
+});
+$('fields').addEventListener('click',function(e){
+  const c=e.target.closest('.chip');
+  if(!c)return;
+  const i=+c.dataset.idx,val=current.slots[i].opts[+c.dataset.opt];
+  vals[i]=val;$('f-'+i).value=val;
+  refresh();saveDraft();
+});
+$('copyBtn').addEventListener('click',function(){
+  const n=emptyCount();
+  if(n>0&&$('confirmBar').hidden){showConfirm(n,null);return}
+  hideConfirm();copyAndMaybeOpen(null);
+});
+$('cfCopy').addEventListener('click',function(){const u=pendingOpen;hideConfirm();copyAndMaybeOpen(u)});
+$('cfJump').addEventListener('click',jumpEmpty);
+$('resetBtn').addEventListener('click',resetForm);
+$('aiRow').addEventListener('click',function(e){
+  const a=e.target.closest('a[data-ai]');
+  if(!a)return;
+  const n=emptyCount();
+  if(n>0&&$('confirmBar').hidden){e.preventDefault();showConfirm(n,a.href);return}
+  hideConfirm();copyAndMaybeOpen(null);
+});
+let tick=false;
+window.addEventListener('scroll',function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){$('toTop').classList.toggle('show',window.scrollY>900);tick=false});
+},{passive:true});
+$('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ===== INIT ===== */
+function normCat(v){
+  if(!v)return null;
+  const k=v.trim().toLowerCase();
+  const alias={gambar:'Image',favoritku:'Favorit',beranda:'all',semua:'all',home:'all'};
+  if(alias[k])return alias[k];
+  const hit=CATS.filter(function(c){return c[0].toLowerCase()===k})[0];
+  return hit?hit[0]:null;
+}
+function buildChrome(){
+  $('pills').innerHTML=CATS.map(function(c){return '<button type="button" data-pill="'+c[0]+'" aria-pressed="false">'+esc(c[2])+'</button>'}).join('');
+  $('drawerMain').innerHTML='<button type="button" class="d-item" data-nav="all">Beranda</button><button type="button" class="d-item" data-nav="Favorit">Favoritku</button>';
+  $('drawerCats').innerHTML=CATS.filter(function(c){return c[0]!=='all'&&c[0]!=='Favorit'}).map(function(c){
+    return '<button type="button" class="d-item" data-nav="'+c[0]+'">'+esc(c[1])+' ('+(counts[c[0]]||0)+')</button>';
+  }).join('');
+  $('drawerSub').textContent=TEMPLATES.length+' template prompt. Isi form sesuai kemauanmu.';
+  $('heroSmall').textContent=TEMPLATES.length+' TEMPLATE PROMPT SIAP ISI';
+  const main=['Coding','Image','Video','Ide'];
+  const rest=TEMPLATES.length-main.reduce(function(s,k){return s+(counts[k]||0)},0);
+  $('heroCounts').textContent='Coding '+(counts.Coding||0)+' • Gambar '+(counts.Image||0)+' • Video '+(counts.Video||0)+' • Ide '+(counts.Ide||0)+' • Lainnya '+rest;
+}
+buildChrome();
+syncTheme();
+try{if(history.state&&history.state.pv)history.replaceState(null,'')}catch(e){}
+(function(){
+  const sp=new URLSearchParams(location.search);
+  const c=normCat(sp.get('cat')),q=sp.get('q');
+  if(q){$('search').value=q.slice(0,100);query=q.trim().toLowerCase()}
+  setF(c||'all',false);
+  const wantSearch=sp.get('action')==='search'||!!q;
+  if(c&&c!=='all'){
+    scrollToGrid();
+    if(wantSearch)setTimeout(function(){$('search').focus({preventScroll:true})},500);
+  }else if(wantSearch)focusSearch();
+})();
+})();
 </script>
 </body>
 </html>

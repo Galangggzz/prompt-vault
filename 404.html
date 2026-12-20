@@ -4,95 +4,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>404 — Halaman Tidak Ditemukan | PROMPT VAULT</title>
-<meta name="description" content="Halaman yang kamu cari tidak ditemukan di PROMPT VAULT. Kembali ke beranda untuk cari 120 template prompt.">
+<meta name="description" content="Halaman yang kamu cari tidak ditemukan di PROMPT VAULT. Kembali ke beranda untuk menjelajahi 120 template prompt.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="404 — Halaman Tidak Ditemukan | PROMPT VAULT">
-<meta property="og:description" content="Link-nya salah atau prompt-nya sudah dihapus. Kembali ke beranda.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:description" content="Link-nya salah atau template-nya sudah dipindah. Kembali ke beranda.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B365D'/%3E%3Cpath d='M19 22h26M19 32h26M19 42h15' stroke='%2360C1E5' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#EAF4F2;--card:#fff;--text:#0F2A4A;--muted:#5B7A88;--line:#E2EDEA}
-body.dark{--bg:#071A30;--card:#102E52;--text:#fff;--muted:#A0E0EF;--line:rgba(255,255,255,.12)}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;transition:background .3s;overflow-x:hidden}
+:root{color-scheme:light;--bg:#EAF4F2;--card:#fff;--text:#0F2A4A;--muted:#5B7A88;--line:#E2EDEA;--focus:#005A9C}
+body.dark{color-scheme:dark;--bg:#071A30;--card:#102E52;--text:#fff;--muted:#A0E0EF;--line:rgba(255,255,255,.12);--focus:#60C1E5}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;transition:background .3s,color .3s;overflow-x:hidden}
 button{font-family:inherit}
-.float-menu{position:fixed;top:16px;left:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(15,42,74,.35);text-decoration:none}
-.float-theme{position:fixed;top:16px;right:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:#fff;color:#0F2A4A;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Floating atas */
+.float-menu{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));z-index:60;width:48px;height:48px;border-radius:50%;background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(15,42,74,.35);text-decoration:none}
+body.dark .float-menu{background:#102E52}
+.float-theme{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));z-index:60;width:48px;height:48px;border-radius:50%;background:#fff;color:#0F2A4A;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.12)}
 body.dark .float-theme{background:#102E52;color:#A0E0EF}
-.float-logo{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);white-space:nowrap;color:#0F2A4A;text-decoration:none}
+.float-logo{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);white-space:nowrap;color:#0F2A4A;text-decoration:none}
 body.dark .float-logo{background:rgba(16,46,82,.85);color:#fff}
 .float-logo span{color:#005A9C}
-.main{flex:1;max-width:520px;width:100%;margin:auto;padding:100px 16px 130px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+body.dark .float-logo span{color:#60C1E5}
+
+/* Konten */
+.main{flex:1;max-width:520px;width:100%;margin:auto;padding:calc(100px + env(safe-area-inset-top,0px)) 16px calc(130px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .code-badge{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#005A9C;background:#E0EEF8;padding:7px 12px;border-radius:99px}
 body.dark .code-badge{background:rgba(96,193,229,.15);color:#60C1E5}
-.code{font-size:96px;font-weight:800;letter-spacing:-5px;line-height:1;margin:16px 0 6px;color:#1B365D;animation:fadeUp .5s both}
+.illust-wrap{margin:6px 0 16px;animation:fadeUp .5s both}
+.illust{width:120px;height:120px;border-radius:28px;background:linear-gradient(160deg,#1B365D,#0A1E38);display:grid;place-items:center;box-shadow:0 18px 35px rgba(27,54,93,.28);animation:floaty 3.5s ease-in-out infinite}
+.code{font-size:96px;font-weight:800;letter-spacing:-5px;line-height:1;margin:0 0 6px;color:#1B365D;animation:fadeUp .5s both}
 body.dark .code{color:#60C1E5}
 .main h1{font-size:22px;line-height:1.3;animation:fadeUp .5s .08s both}
-.main p{font-size:14px;color:var(--muted);line-height:1.6;margin:10px 0 20px;max-width:380px;animation:fadeUp .5s .12s both}
-.main p b{color:var(--text)}
-.illust{width:120px;height:120px;border-radius:28px;background:linear-gradient(160deg,#1B365D,#0A1E38);display:grid;place-items:center;margin:6px 0 16px;box-shadow:0 18px 35px rgba(27,54,93,.28);animation:floaty 3.5s ease-in-out infinite, fadeUp .5s both}
+.main .lead{font-size:14px;color:var(--muted);line-height:1.6;margin:10px 0 20px;max-width:380px;animation:fadeUp .5s .12s both}
+.main .lead b{color:var(--text)}
 .btn-main{display:flex;align-items:center;gap:8px;background:#1B365D;color:#fff;border:0;padding:14px 22px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:0 12px 24px rgba(27,54,93,.25);animation:fadeUp .5s .16s both}
 body.dark .btn-main{background:#60C1E5;color:#0A1E38}
 .btn-main:active{transform:scale(.97)}
 .btn-ghost{margin-top:10px;background:transparent;color:var(--text);border:1px solid var(--line);padding:12px 20px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;animation:fadeUp .5s .2s both}
 .quick{margin-top:26px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left;animation:fadeUp .5s .24s both}
-.quick h3{font-size:14px;margin-bottom:12px}
+.quick h2{font-size:14px;margin-bottom:12px}
 .quick a{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-size:13px;font-weight:600}
 .quick a:last-child{border:0}
-.quick a span{margin-left:auto;color:var(--muted);font-weight:500}
+.quick a .count{margin-left:auto;color:var(--muted);font-weight:500}
 .quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-.bottom-wrap{position:fixed;bottom:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.ic-code{background:#E0EEF8;color:#005A9C}
+.ic-img{background:#D8F1FA;color:#0A6A8A}
+.ic-vid{background:#E6F7F3;color:#0A6A5A}
+.ic-idea{background:#FFF3D6;color:#8A6A00}
+body.dark .ic-code,body.dark .ic-img,body.dark .ic-vid{background:rgba(96,193,229,.16);color:#A0E0EF}
+body.dark .ic-idea{background:rgba(255,213,102,.16);color:#FFD566}
+.foot{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.6}
+.foot code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;word-break:break-all}
+
+/* Bottom nav */
+.bottom-wrap{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
 .bottom{pointer-events:auto;width:100%;max-width:480px;background:#0F2A4A;border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 35px rgba(15,42,74,.38);border:1px solid rgba(255,255,255,.12)}
+body.dark .bottom{background:#102E52}
 .bottom a{text-decoration:none;color:#8FB8CC;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:6px 4px;border-radius:16px}
-.bottom a.active{color:#fff;background:rgba(255,255,255,.10)}
+body.dark .bottom a{color:#A0E0EF}
+.bottom a:focus-visible{outline-color:#60C1E5}
 .bottom .plus{width:52px;height:52px;background:#60C1E5;color:#0A1E38;border-radius:50%;display:grid;place-items:center;margin-top:-32px;box-shadow:0 10px 22px rgba(96,193,229,.45);border:3px solid #EAF4F2;flex-shrink:0}
 body.dark .bottom .plus{border-color:#071A30}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<!-- TOP FLOATING - LINK UDAH BENER -->
-<a href="./index.html" class="float-menu" aria-label="Kembali ke beranda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-<a href="./index.html" class="float-logo">PROMPT<span>VAULT</span></a>
-<button class="float-theme" onclick="toggleTheme()" aria-label="Ubah mode"><svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+<script>
+try{if(localStorage.getItem('pv-theme')==='dark')document.body.classList.add('dark')}catch(e){}
+</script>
 
-<div class="main">
-<span class="code-badge">ERROR 404 • PROMPT NOT FOUND</span>
-<div class="illust"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#60C1E5" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
-<div class="code">404</div>
-<h1>Halaman ini nyasar<br>ke laut dalam.</h1>
-<p>Link yang kamu buka salah, atau template-nya sudah dihapus / dipindah. Tenang, <b>120 template</b> kamu masih aman di beranda.</p>
-<!-- TOMBOL UTAMA - FIXED -->
-<a href="./index.html" class="btn-main"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Kembali ke Beranda</a>
-<button class="btn-ghost" onclick="history.back()">Kembali ke Halaman Sebelumnya</button>
+<a href="/prompt-vault/index.html" data-to="index.html" class="float-menu" aria-label="Kembali ke beranda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<a href="/prompt-vault/index.html" data-to="index.html" class="float-logo" aria-label="PROMPT VAULT, ke beranda">PROMPT<span>VAULT</span></a>
+<button type="button" class="float-theme" id="themeBtn" aria-label="Ubah mode tampilan" aria-pressed="false"><svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
 
-<div class="quick">
-<h3>Mungkin yang kamu cari:</h3>
-<a href="./index.html?cat=Coding"><span class="quick-icon" style="background:#E0EEF8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005A9C" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>Template Coding<span>1-18 →</span></a>
-<a href="./index.html?cat=Image"><span class="quick-icon" style="background:#D8F1FA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A8A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Template Gambar<span>31-60 →</span></a>
-<a href="./index.html?cat=Video"><span class="quick-icon" style="background:#E6F7F3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A6A5A" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Template Video<span>61-90 →</span></a>
-<a href="./index.html?cat=Ide"><span class="quick-icon" style="background:#FFF3D6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A00" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Template Ide<span>91-120 →</span></a>
-</div>
-<p style="font-size:11px;color:var(--muted);margin-top:16px">Kode: PROMPT_NOT_FOUND • PROMPT VAULT v9 • <span id="badUrl" style="word-break:break-all"></span></p>
-</div>
+<main class="main">
+  <span class="code-badge">ERROR 404 • PROMPT NOT FOUND</span>
+  <div class="illust-wrap" aria-hidden="true"><div class="illust"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#60C1E5" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div></div>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>Halaman ini nyasar<br>ke laut dalam.</h1>
+  <p class="lead">Link yang kamu buka salah, atau template-nya sudah dihapus atau dipindah. Tenang, <b>120 template</b> kamu masih aman di beranda.</p>
 
-<div class="bottom-wrap"><div class="bottom">
-<a href="./index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</a>
-<a href="./index.html?cat=Favorit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</a>
-<a href="./index.html"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-<a href="./index.html?cat=Image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</a>
-<a href="./index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
-</div></div>
+  <a href="/prompt-vault/index.html" data-to="index.html" class="btn-main"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Kembali ke Beranda</a>
+  <button type="button" class="btn-ghost" id="btnBack" hidden>Kembali ke Halaman Sebelumnya</button>
+
+  <section class="quick" aria-labelledby="quickTitle">
+    <h2 id="quickTitle">Mungkin yang kamu cari:</h2>
+    <a href="/prompt-vault/index.html?cat=Coding" data-to="index.html?cat=Coding"><span class="quick-icon ic-code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>Template Coding<span class="count">18 template →</span></a>
+    <a href="/prompt-vault/index.html?cat=Image" data-to="index.html?cat=Image"><span class="quick-icon ic-img"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Template Gambar<span class="count">31 template →</span></a>
+    <a href="/prompt-vault/index.html?cat=Video" data-to="index.html?cat=Video"><span class="quick-icon ic-vid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Template Video<span class="count">31 template →</span></a>
+    <a href="/prompt-vault/index.html?cat=Ide" data-to="index.html?cat=Ide"><span class="quick-icon ic-idea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Template Ide<span class="count">30 template →</span></a>
+  </section>
+
+  <p class="foot">Kode: PROMPT_NOT_FOUND • <code id="badUrl"></code></p>
+</main>
+
+<div class="bottom-wrap"><nav class="bottom" aria-label="Navigasi utama">
+  <a href="/prompt-vault/index.html" data-to="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</a>
+  <a href="/prompt-vault/index.html?cat=Favorit" data-to="index.html?cat=Favorit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favoritku</a>
+  <a href="/prompt-vault/index.html?action=search" data-to="index.html?action=search" aria-label="Cari template"><span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></a>
+  <a href="/prompt-vault/index.html?cat=Image" data-to="index.html?cat=Image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gambar</a>
+  <a href="/prompt-vault/index.html?cat=all" data-to="index.html?cat=all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Semua</a>
+</nav></div>
 
 <script>
-function toggleTheme(){let d=document.body.classList.toggle('dark');localStorage.setItem('pv-theme',d?'dark':'light')}
-if(localStorage.getItem('pv-theme')==='dark')document.body.classList.add('dark');
-// Tampilin URL yang salah, biar user tau dia nyasar dari mana
-document.getElementById('badUrl').textContent = 'URL: ' + location.pathname;
-// Catatan: di index.html v9, ?cat=... udah harus dibaca.
-// Kalau di index.html lu belum ada kode baca ?cat, tambahin ini di paling bawah script index.html:
-// const p = new URLSearchParams(location.search).get('cat'); if(p) setF(p, null);
+(function(){
+  'use strict';
+
+  /* Path dasar: /<repo>/ di github.io, "/" di domain sendiri, "./" di file:// */
+  function getBase(){
+    if(location.protocol==='file:')return './';
+    if(/\.github\.io$/i.test(location.hostname)){
+      var seg=location.pathname.split('/').filter(Boolean)[0];
+      return seg?'/'+seg+'/':'/';
+    }
+    return '/';
+  }
+  var BASE=getBase();
+  var links=document.querySelectorAll('a[data-to]');
+  for(var i=0;i<links.length;i++){
+    links[i].setAttribute('href',BASE+links[i].getAttribute('data-to'));
+  }
+
+  /* Tema */
+  var KEY='pv-theme';
+  var MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+  var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var themeBtn=document.getElementById('themeBtn');
+  var themeIcon=document.getElementById('themeIcon');
+  function syncTheme(){
+    var dark=document.body.classList.contains('dark');
+    themeIcon.innerHTML=dark?SUN:MOON;
+    themeBtn.setAttribute('aria-pressed',dark?'true':'false');
+    themeBtn.setAttribute('aria-label',dark?'Ganti ke mode terang':'Ganti ke mode gelap');
+  }
+  themeBtn.addEventListener('click',function(){
+    var dark=document.body.classList.toggle('dark');
+    try{localStorage.setItem(KEY,dark?'dark':'light')}catch(e){}
+    syncTheme();
+  });
+  syncTheme();
+
+  /* Tombol kembali: hanya tampil jika ada halaman sebelumnya di situs yang sama */
+  var back=document.getElementById('btnBack');
+  function cameFromSameSite(){
+    try{
+      return !!document.referrer && new URL(document.referrer).origin===location.origin;
+    }catch(e){return false}
+  }
+  if(history.length>1&&cameFromSameSite()){
+    back.hidden=false;
+    back.addEventListener('click',function(){history.back()});
+  }
+
+  /* URL yang salah ditampilkan sebagai teks biasa */
+  document.getElementById('badUrl').textContent='URL: '+location.pathname;
+})();
 </script>
 </body>
 </html>
